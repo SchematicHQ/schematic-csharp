@@ -15,6 +15,10 @@ public record CatalogConfigurationResponseData : IJsonOnDeserialized
     public IEnumerable<PlanGroupPlanDetailResponseData> AddOns { get; set; } =
         new List<PlanGroupPlanDetailResponseData>();
 
+    [JsonPropertyName("custom_credit_amounts")]
+    public IEnumerable<CatalogConfigCustomCreditAmountResponseData> CustomCreditAmounts { get; set; } =
+        new List<CatalogConfigCustomCreditAmountResponseData>();
+
     [JsonPropertyName("custom_plan_cta_text")]
     public string? CustomPlanCtaText { get; set; }
 

@@ -23,6 +23,13 @@ public record PublicCatalogResponseData : IJsonOnDeserialized
         new List<CatalogCreditBundleResponseData>();
 
     /// <summary>
+    /// Credit types a buyer may purchase in any amount between the minimum and maximum, priced per credit.
+    /// </summary>
+    [JsonPropertyName("custom_credit_amounts")]
+    public IEnumerable<CatalogCustomCreditAmountResponseData> CustomCreditAmounts { get; set; } =
+        new List<CatalogCustomCreditAmountResponseData>();
+
+    /// <summary>
     /// Present when the catalog offers a custom plan; absent when custom plans are hidden.
     /// </summary>
     [JsonPropertyName("custom_plan_cta")]

@@ -16,6 +16,8 @@ public readonly record struct BillingProviderType : IStringEnum
 
     public static readonly BillingProviderType Stripe = new(Values.Stripe);
 
+    public static readonly BillingProviderType Zuora = new(Values.Zuora);
+
     public BillingProviderType(string value)
     {
         Value = value;
@@ -119,5 +121,7 @@ public readonly record struct BillingProviderType : IStringEnum
         public const string Schematic = "schematic";
 
         public const string Stripe = "stripe";
+
+        public const string Zuora = "zuora";
     }
 }

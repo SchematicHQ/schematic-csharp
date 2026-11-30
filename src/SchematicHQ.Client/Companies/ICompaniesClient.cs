@@ -34,6 +34,13 @@ public partial interface ICompaniesClient
         CancellationToken cancellationToken = default
     );
 
+    WithRawResponseTask<GetCompanyInferenceUsageResponse> GetCompanyInferenceUsageAsync(
+        string companyId,
+        GetCompanyInferenceUsageRequest request,
+        RequestOptions? options = null,
+        CancellationToken cancellationToken = default
+    );
+
     WithRawResponseTask<CountCompaniesResponse> CountCompaniesAsync(
         CountCompaniesRequest request,
         RequestOptions? options = null,

@@ -29,6 +29,12 @@ public record BillingInvoiceWebhook : IJsonOnDeserialized
     [JsonPropertyName("currency")]
     public required Currency Currency { get; set; }
 
+    /// <summary>
+    /// What discounts took off the subtotal, before tax.
+    /// </summary>
+    [JsonPropertyName("discount")]
+    public required long Discount { get; set; }
+
     [JsonPropertyName("due_date")]
     public DateTime? DueDate { get; set; }
 

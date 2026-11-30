@@ -44,6 +44,37 @@ public partial interface IBillingClient
         CancellationToken cancellationToken = default
     );
 
+    WithRawResponseTask<ListDiscountsResponse> ListDiscountsAsync(
+        ListDiscountsRequest request,
+        RequestOptions? options = null,
+        CancellationToken cancellationToken = default
+    );
+
+    WithRawResponseTask<CreateDiscountResponse> CreateDiscountAsync(
+        UpsertDiscountRequestBody request,
+        RequestOptions? options = null,
+        CancellationToken cancellationToken = default
+    );
+
+    WithRawResponseTask<UpdateDiscountResponse> UpdateDiscountAsync(
+        string discountId,
+        UpsertDiscountRequestBody request,
+        RequestOptions? options = null,
+        CancellationToken cancellationToken = default
+    );
+
+    WithRawResponseTask<ArchiveDiscountResponse> ArchiveDiscountAsync(
+        string discountId,
+        RequestOptions? options = null,
+        CancellationToken cancellationToken = default
+    );
+
+    WithRawResponseTask<CountDiscountsResponse> CountDiscountsAsync(
+        CountDiscountsRequest request,
+        RequestOptions? options = null,
+        CancellationToken cancellationToken = default
+    );
+
     WithRawResponseTask<ListInvoicesResponse> ListInvoicesAsync(
         ListInvoicesRequest request,
         RequestOptions? options = null,
@@ -197,6 +228,20 @@ public partial interface IBillingClient
 
     WithRawResponseTask<GetCompanyNativeSubscriptionResponse> GetCompanyNativeSubscriptionAsync(
         string companyId,
+        RequestOptions? options = null,
+        CancellationToken cancellationToken = default
+    );
+
+    WithRawResponseTask<ApplyCompanyDiscountResponse> ApplyCompanyDiscountAsync(
+        string companyId,
+        ApplyDiscountRequestBody request,
+        RequestOptions? options = null,
+        CancellationToken cancellationToken = default
+    );
+
+    WithRawResponseTask EndAppliedDiscountAsync(
+        string companyId,
+        string appliedDiscountId,
         RequestOptions? options = null,
         CancellationToken cancellationToken = default
     );

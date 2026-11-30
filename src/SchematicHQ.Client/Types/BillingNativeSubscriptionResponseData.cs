@@ -26,6 +26,13 @@ public record BillingNativeSubscriptionResponseData : IJsonOnDeserialized
     [JsonPropertyName("currency")]
     public required Currency Currency { get; set; }
 
+    /// <summary>
+    /// Every discount the subscription has carried, oldest first, with where each is in its duration.
+    /// </summary>
+    [JsonPropertyName("discounts")]
+    public IEnumerable<BillingAppliedDiscountResponseData> Discounts { get; set; } =
+        new List<BillingAppliedDiscountResponseData>();
+
     [JsonPropertyName("id")]
     public required string Id { get; set; }
 

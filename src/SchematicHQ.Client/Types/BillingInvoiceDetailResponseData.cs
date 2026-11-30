@@ -48,7 +48,7 @@ public record BillingInvoiceDetailResponseData : IJsonOnDeserialized
     public required Currency Currency { get; set; }
 
     /// <summary>
-    /// What discounts took off the subtotal, in minor units of the invoice's currency. Zero on an invoice Schematic issued.
+    /// What discounts took off the subtotal, in minor units of the invoice's currency.
     /// </summary>
     [JsonPropertyName("discount")]
     public required long Discount { get; set; }

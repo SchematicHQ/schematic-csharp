@@ -6,6 +6,12 @@ namespace SchematicHQ.Client;
 [Serializable]
 public record UpdateCatalogConfigurationRequestBody
 {
+    /// <summary>
+    /// Credit types buyers may purchase in any amount, one entry per credit type, replacing the request environment's rules. An empty list turns the rule off.
+    /// </summary>
+    [JsonPropertyName("custom_credit_amounts")]
+    public IEnumerable<CatalogCustomCreditAmount>? CustomCreditAmounts { get; set; }
+
     [JsonPropertyName("custom_plan_cta_text")]
     public string? CustomPlanCtaText { get; set; }
 

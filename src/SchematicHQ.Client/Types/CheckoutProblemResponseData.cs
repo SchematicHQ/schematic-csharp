@@ -23,6 +23,9 @@ public record CheckoutProblemResponseData : IJsonOnDeserialized
     [JsonPropertyName("code")]
     public required CheckoutProblemCode Code { get; set; }
 
+    [JsonPropertyName("credit_id")]
+    public string? CreditId { get; set; }
+
     /// <summary>
     /// The currency this problem is about, when it is about one.
     /// </summary>

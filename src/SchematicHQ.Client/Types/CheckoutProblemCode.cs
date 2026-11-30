@@ -74,6 +74,14 @@ public readonly record struct CheckoutProblemCode : IStringEnum
 
     public static readonly CheckoutProblemCode CurrencyMismatch = new(Values.CurrencyMismatch);
 
+    public static readonly CheckoutProblemCode CustomCreditAmountOutOfRange = new(
+        Values.CustomCreditAmountOutOfRange
+    );
+
+    public static readonly CheckoutProblemCode CustomCreditAmountUnavailable = new(
+        Values.CustomCreditAmountUnavailable
+    );
+
     public static readonly CheckoutProblemCode CustomFieldRequired = new(
         Values.CustomFieldRequired
     );
@@ -312,6 +320,10 @@ public readonly record struct CheckoutProblemCode : IStringEnum
         public const string CreditBundlesActivateOnPayment = "credit_bundles_activate_on_payment";
 
         public const string CurrencyMismatch = "currency_mismatch";
+
+        public const string CustomCreditAmountOutOfRange = "custom_credit_amount_out_of_range";
+
+        public const string CustomCreditAmountUnavailable = "custom_credit_amount_unavailable";
 
         public const string CustomFieldRequired = "custom_field_required";
 

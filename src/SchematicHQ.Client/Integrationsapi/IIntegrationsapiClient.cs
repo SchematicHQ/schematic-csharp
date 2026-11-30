@@ -82,7 +82,17 @@ public partial interface IIntegrationsapiClient
         CancellationToken cancellationToken = default
     );
 
+    WithRawResponseTask<GetZuoraCalloutSigningSecretResponse> GetZuoraCalloutSigningSecretAsync(
+        RequestOptions? options = null,
+        CancellationToken cancellationToken = default
+    );
+
     WithRawResponseTask<GetZuoraConnectionHealthResponse> GetZuoraConnectionHealthAsync(
+        RequestOptions? options = null,
+        CancellationToken cancellationToken = default
+    );
+
+    WithRawResponseTask<GetZuoraNotificationsResponse> GetZuoraNotificationsAsync(
         RequestOptions? options = null,
         CancellationToken cancellationToken = default
     );
