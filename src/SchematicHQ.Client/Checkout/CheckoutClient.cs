@@ -1726,6 +1726,15 @@ public partial class CheckoutClient : ICheckoutClient
     ///         {
     ///             new UpdateCreditBundleRequestBody { BundleId = "bundle_id", Quantity = 1000000 },
     ///         },
+    ///         CustomCreditAmounts = new List&lt;UpdateCustomCreditAmountRequestBody&gt;()
+    ///         {
+    ///             new UpdateCustomCreditAmountRequestBody
+    ///             {
+    ///                 CatalogId = "catalog_id",
+    ///                 CreditId = "credit_id",
+    ///                 Quantity = 1000000,
+    ///             },
+    ///         },
     ///         CustomFieldValues = new List&lt;CheckoutFieldValue&gt;()
     ///         {
     ///             new CheckoutFieldValue { Id = "id", Value = "value" },
@@ -1783,6 +1792,15 @@ public partial class CheckoutClient : ICheckoutClient
     ///         CreditBundles = new List&lt;UpdateCreditBundleRequestBody&gt;()
     ///         {
     ///             new UpdateCreditBundleRequestBody { BundleId = "bundle_id", Quantity = 1000000 },
+    ///         },
+    ///         CustomCreditAmounts = new List&lt;UpdateCustomCreditAmountRequestBody&gt;()
+    ///         {
+    ///             new UpdateCustomCreditAmountRequestBody
+    ///             {
+    ///                 CatalogId = "catalog_id",
+    ///                 CreditId = "credit_id",
+    ///                 Quantity = 1000000,
+    ///             },
     ///         },
     ///         CustomFieldValues = new List&lt;CheckoutFieldValue&gt;()
     ///         {

@@ -51,6 +51,10 @@ public record ComponentPreviewResponseData : IJsonOnDeserialized
     public IEnumerable<CheckoutFieldWithValue> CustomCheckoutFields { get; set; } =
         new List<CheckoutFieldWithValue>();
 
+    [JsonPropertyName("custom_credit_amounts")]
+    public IEnumerable<CatalogCustomCreditAmountResponseData> CustomCreditAmounts { get; set; } =
+        new List<CatalogCustomCreditAmountResponseData>();
+
     [JsonPropertyName("default_plan")]
     public PlanDetailResponseData? DefaultPlan { get; set; }
 

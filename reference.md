@@ -976,6 +976,247 @@ await client.Billing.CountCustomersAsync(
 </dl>
 </details>
 
+<details><summary><code>client.Billing.<a href="/src/SchematicHQ.Client/Billing/BillingClient.cs">ListDiscountsAsync</a>(ListDiscountsRequest { ... }) -> WithRawResponseTask&lt;ListDiscountsResponse&gt;</code></summary>
+<dl>
+<dd>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```csharp
+await client.Billing.ListDiscountsAsync(
+    new ListDiscountsRequest
+    {
+        Archived = true,
+        Q = "q",
+        Limit = 1000000,
+        Offset = 1000000,
+    }
+);
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**request:** `ListDiscountsRequest` 
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.Billing.<a href="/src/SchematicHQ.Client/Billing/BillingClient.cs">CreateDiscountAsync</a>(UpsertDiscountRequestBody { ... }) -> WithRawResponseTask&lt;CreateDiscountResponse&gt;</code></summary>
+<dl>
+<dd>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```csharp
+await client.Billing.CreateDiscountAsync(
+    new UpsertDiscountRequestBody
+    {
+        AppliesTo = DiscountTarget.Base,
+        Duration = DiscountDuration.Forever,
+        Kind = DiscountKind.Fixed,
+        Name = "name",
+    }
+);
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**request:** `UpsertDiscountRequestBody` 
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.Billing.<a href="/src/SchematicHQ.Client/Billing/BillingClient.cs">UpdateDiscountAsync</a>(discountId, UpsertDiscountRequestBody { ... }) -> WithRawResponseTask&lt;UpdateDiscountResponse&gt;</code></summary>
+<dl>
+<dd>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```csharp
+await client.Billing.UpdateDiscountAsync(
+    "discount_id",
+    new UpsertDiscountRequestBody
+    {
+        AppliesTo = DiscountTarget.Base,
+        Duration = DiscountDuration.Forever,
+        Kind = DiscountKind.Fixed,
+        Name = "name",
+    }
+);
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**discountId:** `string` — discount_id
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**request:** `UpsertDiscountRequestBody` 
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.Billing.<a href="/src/SchematicHQ.Client/Billing/BillingClient.cs">ArchiveDiscountAsync</a>(discountId) -> WithRawResponseTask&lt;ArchiveDiscountResponse&gt;</code></summary>
+<dl>
+<dd>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```csharp
+await client.Billing.ArchiveDiscountAsync("discount_id");
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**discountId:** `string` — discount_id
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.Billing.<a href="/src/SchematicHQ.Client/Billing/BillingClient.cs">CountDiscountsAsync</a>(CountDiscountsRequest { ... }) -> WithRawResponseTask&lt;CountDiscountsResponse&gt;</code></summary>
+<dl>
+<dd>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```csharp
+await client.Billing.CountDiscountsAsync(
+    new CountDiscountsRequest
+    {
+        Archived = true,
+        Q = "q",
+        Limit = 1000000,
+        Offset = 1000000,
+    }
+);
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**request:** `CountDiscountsRequest` 
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
 <details><summary><code>client.Billing.<a href="/src/SchematicHQ.Client/Billing/BillingClient.cs">ListInvoicesAsync</a>(ListInvoicesRequest { ... }) -> WithRawResponseTask&lt;ListInvoicesResponse&gt;</code></summary>
 <dl>
 <dd>
@@ -2204,6 +2445,105 @@ await client.Billing.GetCompanyNativeSubscriptionAsync("company_id");
 <dd>
 
 **companyId:** `string` — company_id
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.Billing.<a href="/src/SchematicHQ.Client/Billing/BillingClient.cs">ApplyCompanyDiscountAsync</a>(companyId, ApplyDiscountRequestBody { ... }) -> WithRawResponseTask&lt;ApplyCompanyDiscountResponse&gt;</code></summary>
+<dl>
+<dd>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```csharp
+await client.Billing.ApplyCompanyDiscountAsync(
+    "company_id",
+    new ApplyDiscountRequestBody { DiscountId = "discount_id" }
+);
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**companyId:** `string` — company_id
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**request:** `ApplyDiscountRequestBody` 
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.Billing.<a href="/src/SchematicHQ.Client/Billing/BillingClient.cs">EndAppliedDiscountAsync</a>(companyId, appliedDiscountId) -> WithRawResponseTask</code></summary>
+<dl>
+<dd>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```csharp
+await client.Billing.EndAppliedDiscountAsync("company_id", "applied_discount_id");
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**companyId:** `string` — company_id
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**appliedDiscountId:** `string` — applied_discount_id
     
 </dd>
 </dl>
@@ -5636,6 +5976,15 @@ await client.Checkout.InternalAsync(
         {
             new UpdateCreditBundleRequestBody { BundleId = "bundle_id", Quantity = 1000000 },
         },
+        CustomCreditAmounts = new List<UpdateCustomCreditAmountRequestBody>()
+        {
+            new UpdateCustomCreditAmountRequestBody
+            {
+                CatalogId = "catalog_id",
+                CreditId = "credit_id",
+                Quantity = 1000000,
+            },
+        },
         CustomFieldValues = new List<CheckoutFieldValue>()
         {
             new CheckoutFieldValue { Id = "id", Value = "value" },
@@ -5745,6 +6094,15 @@ await client.Checkout.PreviewCheckoutInternalAsync(
         CreditBundles = new List<UpdateCreditBundleRequestBody>()
         {
             new UpdateCreditBundleRequestBody { BundleId = "bundle_id", Quantity = 1000000 },
+        },
+        CustomCreditAmounts = new List<UpdateCustomCreditAmountRequestBody>()
+        {
+            new UpdateCustomCreditAmountRequestBody
+            {
+                CatalogId = "catalog_id",
+                CreditId = "credit_id",
+                Quantity = 1000000,
+            },
         },
         CustomFieldValues = new List<CheckoutFieldValue>()
         {
@@ -6419,6 +6777,62 @@ await client.Companies.GetCompanyInferenceCostAsync(
 <dd>
 
 **request:** `GetCompanyInferenceCostRequest` 
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.Companies.<a href="/src/SchematicHQ.Client/Companies/CompaniesClient.cs">GetCompanyInferenceUsageAsync</a>(companyId, GetCompanyInferenceUsageRequest { ... }) -> WithRawResponseTask&lt;GetCompanyInferenceUsageResponse&gt;</code></summary>
+<dl>
+<dd>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```csharp
+await client.Companies.GetCompanyInferenceUsageAsync(
+    "company_id",
+    new GetCompanyInferenceUsageRequest
+    {
+        EndTime = new DateTime(2024, 01, 15, 09, 30, 00, 000),
+        EventSubtype = "event_subtype",
+        StartTime = new DateTime(2024, 01, 15, 09, 30, 00, 000),
+    }
+);
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**companyId:** `string` — company_id
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**request:** `GetCompanyInferenceUsageRequest` 
     
 </dd>
 </dl>
@@ -13910,6 +14324,31 @@ await client.Integrationsapi.UninstallIntegrationAsync("integration_id");
 </dl>
 </details>
 
+<details><summary><code>client.Integrationsapi.<a href="/src/SchematicHQ.Client/Integrationsapi/IntegrationsapiClient.cs">GetZuoraCalloutSigningSecretAsync</a>() -> WithRawResponseTask&lt;GetZuoraCalloutSigningSecretResponse&gt;</code></summary>
+<dl>
+<dd>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```csharp
+await client.Integrationsapi.GetZuoraCalloutSigningSecretAsync();
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
 <details><summary><code>client.Integrationsapi.<a href="/src/SchematicHQ.Client/Integrationsapi/IntegrationsapiClient.cs">GetZuoraConnectionHealthAsync</a>() -> WithRawResponseTask&lt;GetZuoraConnectionHealthResponse&gt;</code></summary>
 <dl>
 <dd>
@@ -13924,6 +14363,31 @@ await client.Integrationsapi.UninstallIntegrationAsync("integration_id");
 
 ```csharp
 await client.Integrationsapi.GetZuoraConnectionHealthAsync();
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.Integrationsapi.<a href="/src/SchematicHQ.Client/Integrationsapi/IntegrationsapiClient.cs">GetZuoraNotificationsAsync</a>() -> WithRawResponseTask&lt;GetZuoraNotificationsResponse&gt;</code></summary>
+<dl>
+<dd>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```csharp
+await client.Integrationsapi.GetZuoraNotificationsAsync();
 ```
 </dd>
 </dl>

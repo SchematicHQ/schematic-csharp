@@ -38,6 +38,13 @@ public record ChangeSubscriptionInternalRequestBody : IJsonOnDeserialized
     [JsonPropertyName("currency")]
     public Currency? Currency { get; set; }
 
+    /// <summary>
+    /// Credits bought in a custom amount, each under a catalog's custom credit amount rule for that credit type.
+    /// </summary>
+    [JsonPropertyName("custom_credit_amounts")]
+    public IEnumerable<UpdateCustomCreditAmountRequestBody> CustomCreditAmounts { get; set; } =
+        new List<UpdateCustomCreditAmountRequestBody>();
+
     [JsonPropertyName("custom_field_values")]
     public IEnumerable<CheckoutFieldValue> CustomFieldValues { get; set; } =
         new List<CheckoutFieldValue>();

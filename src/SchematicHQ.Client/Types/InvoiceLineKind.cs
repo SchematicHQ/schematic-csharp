@@ -10,6 +10,8 @@ public readonly record struct InvoiceLineKind : IStringEnum
 {
     public static readonly InvoiceLineKind Adjustment = new(Values.Adjustment);
 
+    public static readonly InvoiceLineKind Discount = new(Values.Discount);
+
     public static readonly InvoiceLineKind Purchase = new(Values.Purchase);
 
     public static readonly InvoiceLineKind Reconciliation = new(Values.Reconciliation);
@@ -115,6 +117,8 @@ public readonly record struct InvoiceLineKind : IStringEnum
     public static class Values
     {
         public const string Adjustment = "adjustment";
+
+        public const string Discount = "discount";
 
         public const string Purchase = "purchase";
 
