@@ -8,6 +8,8 @@ namespace SchematicHQ.Client;
 [Serializable]
 public readonly record struct UserUsageMetric : IStringEnum
 {
+    public static readonly UserUsageMetric Cost = new(Values.Cost);
+
     public static readonly UserUsageMetric Credits = new(Values.Credits);
 
     public static readonly UserUsageMetric Feature = new(Values.Feature);
@@ -108,6 +110,8 @@ public readonly record struct UserUsageMetric : IStringEnum
     [Serializable]
     public static class Values
     {
+        public const string Cost = "cost";
+
         public const string Credits = "credits";
 
         public const string Feature = "feature";

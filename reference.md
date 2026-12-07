@@ -1072,6 +1072,46 @@ await client.Billing.CreateDiscountAsync(
 </dl>
 </details>
 
+<details><summary><code>client.Billing.<a href="/src/SchematicHQ.Client/Billing/BillingClient.cs">GetDiscountAsync</a>(discountId) -> WithRawResponseTask&lt;GetDiscountResponse&gt;</code></summary>
+<dl>
+<dd>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```csharp
+await client.Billing.GetDiscountAsync("discount_id");
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**discountId:** `string` — discount_id
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
 <details><summary><code>client.Billing.<a href="/src/SchematicHQ.Client/Billing/BillingClient.cs">UpdateDiscountAsync</a>(discountId, UpsertDiscountRequestBody { ... }) -> WithRawResponseTask&lt;UpdateDiscountResponse&gt;</code></summary>
 <dl>
 <dd>
@@ -1143,6 +1183,46 @@ await client.Billing.UpdateDiscountAsync(
 
 ```csharp
 await client.Billing.ArchiveDiscountAsync("discount_id");
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**discountId:** `string` — discount_id
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.Billing.<a href="/src/SchematicHQ.Client/Billing/BillingClient.cs">GetDiscountUsageAsync</a>(discountId) -> WithRawResponseTask&lt;GetDiscountUsageResponse&gt;</code></summary>
+<dl>
+<dd>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```csharp
+await client.Billing.GetDiscountUsageAsync("discount_id");
 ```
 </dd>
 </dl>
@@ -2595,6 +2675,46 @@ await client.Billing.MoveToDefaultPlanAsync("company_id");
 </dl>
 </details>
 
+<details><summary><code>client.Billing.<a href="/src/SchematicHQ.Client/Billing/BillingClient.cs">MoveStripeToDefaultPlanAsync</a>(companyId) -> WithRawResponseTask&lt;MoveStripeToDefaultPlanResponse&gt;</code></summary>
+<dl>
+<dd>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```csharp
+await client.Billing.MoveStripeToDefaultPlanAsync("company_id");
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**companyId:** `string` — company_id
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
 <details><summary><code>client.Billing.<a href="/src/SchematicHQ.Client/Billing/BillingClient.cs">GetCompanyTrialAsync</a>(companyId) -> WithRawResponseTask&lt;GetCompanyTrialResponse&gt;</code></summary>
 <dl>
 <dd>
@@ -3920,6 +4040,143 @@ await client.Credits.CountCreditBundlesAsync(
 <dd>
 
 **request:** `CountCreditBundlesRequest` 
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.Credits.<a href="/src/SchematicHQ.Client/Credits/CreditsClient.cs">ListCompanyCreditOverdraftsAsync</a>(ListCompanyCreditOverdraftsRequest { ... }) -> WithRawResponseTask&lt;ListCompanyCreditOverdraftsResponse&gt;</code></summary>
+<dl>
+<dd>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```csharp
+await client.Credits.ListCompanyCreditOverdraftsAsync(
+    new ListCompanyCreditOverdraftsRequest { CompanyId = "company_id" }
+);
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**request:** `ListCompanyCreditOverdraftsRequest` 
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.Credits.<a href="/src/SchematicHQ.Client/Credits/CreditsClient.cs">SaveCompanyCreditOverdraftAsync</a>(SaveCompanyCreditOverdraftRequestBody { ... }) -> WithRawResponseTask&lt;SaveCompanyCreditOverdraftResponse&gt;</code></summary>
+<dl>
+<dd>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```csharp
+await client.Credits.SaveCompanyCreditOverdraftAsync(
+    new SaveCompanyCreditOverdraftRequestBody
+    {
+        CompanyId = "company_id",
+        CreditId = "credit_id",
+        OverdraftLimit = null,
+    }
+);
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**request:** `SaveCompanyCreditOverdraftRequestBody` 
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.Credits.<a href="/src/SchematicHQ.Client/Credits/CreditsClient.cs">DeleteCompanyCreditOverdraftAsync</a>(companyId, creditId) -> WithRawResponseTask</code></summary>
+<dl>
+<dd>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```csharp
+await client.Credits.DeleteCompanyCreditOverdraftAsync("company_id", "credit_id");
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**companyId:** `string` — company_id
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**creditId:** `string` — credit_id
     
 </dd>
 </dl>
@@ -6551,10 +6808,13 @@ await client.Companies.ListCompaniesAsync(
     new ListCompaniesRequest
     {
         CancelAtPeriodEnd = true,
+        CompanyType = "company_type",
         CreditTypeIds = new List<string>() { "credit_type_ids" },
+        ExcludeChildren = true,
         HasScheduledDowngrade = true,
         Ids = new List<string>() { "ids" },
         MonetizedSubscriptions = true,
+        ParentId = "parent_id",
         PlanId = "plan_id",
         PlanIds = new List<string>() { "plan_ids" },
         PlanVersionId = "plan_version_id",
@@ -6844,6 +7104,94 @@ await client.Companies.GetCompanyInferenceUsageAsync(
 </dl>
 </details>
 
+<details><summary><code>client.Companies.<a href="/src/SchematicHQ.Client/Companies/CompaniesClient.cs">SetCompanyParentAsync</a>(companyId, SetCompanyParentRequestBody { ... }) -> WithRawResponseTask&lt;SetCompanyParentResponse&gt;</code></summary>
+<dl>
+<dd>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```csharp
+await client.Companies.SetCompanyParentAsync("company_id", new SetCompanyParentRequestBody());
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**companyId:** `string` — company_id
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**request:** `SetCompanyParentRequestBody` 
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.Companies.<a href="/src/SchematicHQ.Client/Companies/CompaniesClient.cs">ClearCompanyParentAsync</a>(companyId) -> WithRawResponseTask&lt;ClearCompanyParentResponse&gt;</code></summary>
+<dl>
+<dd>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```csharp
+await client.Companies.ClearCompanyParentAsync("company_id");
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**companyId:** `string` — company_id
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
 <details><summary><code>client.Companies.<a href="/src/SchematicHQ.Client/Companies/CompaniesClient.cs">CountCompaniesAsync</a>(CountCompaniesRequest { ... }) -> WithRawResponseTask&lt;CountCompaniesResponse&gt;</code></summary>
 <dl>
 <dd>
@@ -6861,10 +7209,13 @@ await client.Companies.CountCompaniesAsync(
     new CountCompaniesRequest
     {
         CancelAtPeriodEnd = true,
+        CompanyType = "company_type",
         CreditTypeIds = new List<string>() { "credit_type_ids" },
+        ExcludeChildren = true,
         HasScheduledDowngrade = true,
         Ids = new List<string>() { "ids" },
         MonetizedSubscriptions = true,
+        ParentId = "parent_id",
         PlanId = "plan_id",
         PlanIds = new List<string>() { "plan_ids" },
         PlanVersionId = "plan_version_id",
@@ -9956,9 +10307,10 @@ await client.Entitlements.ListCompanyUserUsageAsync(
     new ListCompanyUserUsageRequest
     {
         CompanyId = "company_id",
+        Currency = Currency.Aed,
         EndTime = new DateTime(2024, 01, 15, 09, 30, 00, 000),
         FeatureId = "feature_id",
-        Metric = UserUsageMetric.Credits,
+        Metric = UserUsageMetric.Cost,
         Limit = 1000000,
         Offset = 1000000,
         StartTime = new DateTime(2024, 01, 15, 09, 30, 00, 000),
@@ -10007,9 +10359,10 @@ await client.Entitlements.CountCompanyUserUsageAsync(
     new CountCompanyUserUsageRequest
     {
         CompanyId = "company_id",
+        Currency = Currency.Aed,
         EndTime = new DateTime(2024, 01, 15, 09, 30, 00, 000),
         FeatureId = "feature_id",
-        Metric = UserUsageMetric.Credits,
+        Metric = UserUsageMetric.Cost,
         Limit = 1000000,
         Offset = 1000000,
         StartTime = new DateTime(2024, 01, 15, 09, 30, 00, 000),
@@ -10975,6 +11328,61 @@ await client.Plans.GetPlanVersionDiffAsync(
 <dd>
 
 **request:** `GetPlanVersionDiffRequest` 
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.Plans.<a href="/src/SchematicHQ.Client/Plans/PlansClient.cs">PreviewNativePublishAsync</a>(planVersionId, PublishPlanVersionRequestBody { ... }) -> WithRawResponseTask&lt;PreviewNativePublishResponse&gt;</code></summary>
+<dl>
+<dd>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```csharp
+await client.Plans.PreviewNativePublishAsync(
+    "plan_version_id",
+    new PublishPlanVersionRequestBody
+    {
+        ExcludedCompanyIds = new List<string>() { "excluded_company_ids" },
+        MigrationStrategy = PlanVersionMigrationStrategy.EndOfBillingPeriod,
+    }
+);
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**planVersionId:** `string` — plan_version_id
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**request:** `PublishPlanVersionRequestBody` 
     
 </dd>
 </dl>
@@ -14041,6 +14449,48 @@ await client.Integrationsapi.LoadSampleDataSetAsync();
 </dl>
 </details>
 
+<details><summary><code>client.Integrationsapi.<a href="/src/SchematicHQ.Client/Integrationsapi/IntegrationsapiClient.cs">SetStripePaymentsOnlyAsync</a>(SetStripePaymentsOnlyRequestBody { ... }) -> WithRawResponseTask&lt;SetStripePaymentsOnlyResponse&gt;</code></summary>
+<dl>
+<dd>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```csharp
+await client.Integrationsapi.SetStripePaymentsOnlyAsync(
+    new SetStripePaymentsOnlyRequestBody { PaymentsOnly = null }
+);
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**request:** `SetStripePaymentsOnlyRequestBody` 
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
 <details><summary><code>client.Integrationsapi.<a href="/src/SchematicHQ.Client/Integrationsapi/IntegrationsapiClient.cs">GetStripeSandboxClaimLinkAsync</a>() -> WithRawResponseTask&lt;GetStripeSandboxClaimLinkResponse&gt;</code></summary>
 <dl>
 <dd>
@@ -14339,6 +14789,134 @@ await client.Integrationsapi.UninstallIntegrationAsync("integration_id");
 ```csharp
 await client.Integrationsapi.GetZuoraCalloutSigningSecretAsync();
 ```
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.Integrationsapi.<a href="/src/SchematicHQ.Client/Integrationsapi/IntegrationsapiClient.cs">ListZuoraCreditBundleMappingsAsync</a>(ListZuoraCreditBundleMappingsRequest { ... }) -> WithRawResponseTask&lt;ListZuoraCreditBundleMappingsResponse&gt;</code></summary>
+<dl>
+<dd>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```csharp
+await client.Integrationsapi.ListZuoraCreditBundleMappingsAsync(
+    new ListZuoraCreditBundleMappingsRequest { Limit = 1000000, Offset = 1000000 }
+);
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**request:** `ListZuoraCreditBundleMappingsRequest` 
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.Integrationsapi.<a href="/src/SchematicHQ.Client/Integrationsapi/IntegrationsapiClient.cs">UpsertZuoraCreditBundleMappingAsync</a>(UpsertZuoraCreditBundleMappingRequestBody { ... }) -> WithRawResponseTask&lt;UpsertZuoraCreditBundleMappingResponse&gt;</code></summary>
+<dl>
+<dd>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```csharp
+await client.Integrationsapi.UpsertZuoraCreditBundleMappingAsync(
+    new UpsertZuoraCreditBundleMappingRequestBody
+    {
+        CreditBundleId = "credit_bundle_id",
+        RatePlanId = "rate_plan_id",
+    }
+);
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**request:** `UpsertZuoraCreditBundleMappingRequestBody` 
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.Integrationsapi.<a href="/src/SchematicHQ.Client/Integrationsapi/IntegrationsapiClient.cs">DeleteZuoraCreditBundleMappingAsync</a>(mappingId) -> WithRawResponseTask&lt;DeleteZuoraCreditBundleMappingResponse&gt;</code></summary>
+<dl>
+<dd>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```csharp
+await client.Integrationsapi.DeleteZuoraCreditBundleMappingAsync("mapping_id");
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**mappingId:** `string` — mapping_id
+    
 </dd>
 </dl>
 </dd>

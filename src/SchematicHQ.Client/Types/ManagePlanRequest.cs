@@ -98,6 +98,12 @@ public record ManagePlanRequest : IJsonOnDeserialized
     public long? DaysUntilDue { get; set; }
 
     /// <summary>
+    /// For a company Schematic bills, the whole set of discounts the subscription carries from the next period: discounts left out end then and new ones start then. Leave empty to keep its discounts as they are.
+    /// </summary>
+    [JsonPropertyName("discounts")]
+    public IEnumerable<SetDiscount>? Discounts { get; set; }
+
+    /// <summary>
     /// If true, the first invoice is recorded in Stripe as paid outside Stripe and the company gets the plan straight away. Requires collection_method to be send_invoice, and the invoice is not emailed. Defaults to false.
     /// </summary>
     [JsonPropertyName("paid_outside_stripe")]

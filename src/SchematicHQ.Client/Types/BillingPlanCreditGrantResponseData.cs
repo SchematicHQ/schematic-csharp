@@ -131,6 +131,18 @@ public record BillingPlanCreditGrantResponseData : IJsonOnDeserialized
     [JsonPropertyName("overdraft_limit")]
     public double? OverdraftLimit { get; set; }
 
+    /// <summary>
+    /// The highest overdraft limit a company may set for itself, in credits. Absent means a company may pick any limit.
+    /// </summary>
+    [JsonPropertyName("overdraft_max_limit")]
+    public double? OverdraftMaxLimit { get; set; }
+
+    /// <summary>
+    /// Whether companies on this plan may set their own overdraft limit for this credit. When true, overdraft_limit is the default for a company that has not set one.
+    /// </summary>
+    [JsonPropertyName("overdraft_user_controlled")]
+    public required bool OverdraftUserControlled { get; set; }
+
     [JsonPropertyName("plan")]
     public PreviewObjectResponseData? Plan { get; set; }
 

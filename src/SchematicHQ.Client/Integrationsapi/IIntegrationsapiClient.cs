@@ -37,6 +37,12 @@ public partial interface IIntegrationsapiClient
         CancellationToken cancellationToken = default
     );
 
+    WithRawResponseTask<SetStripePaymentsOnlyResponse> SetStripePaymentsOnlyAsync(
+        SetStripePaymentsOnlyRequestBody request,
+        RequestOptions? options = null,
+        CancellationToken cancellationToken = default
+    );
+
     WithRawResponseTask<GetStripeSandboxClaimLinkResponse> GetStripeSandboxClaimLinkAsync(
         RequestOptions? options = null,
         CancellationToken cancellationToken = default
@@ -83,6 +89,24 @@ public partial interface IIntegrationsapiClient
     );
 
     WithRawResponseTask<GetZuoraCalloutSigningSecretResponse> GetZuoraCalloutSigningSecretAsync(
+        RequestOptions? options = null,
+        CancellationToken cancellationToken = default
+    );
+
+    WithRawResponseTask<ListZuoraCreditBundleMappingsResponse> ListZuoraCreditBundleMappingsAsync(
+        ListZuoraCreditBundleMappingsRequest request,
+        RequestOptions? options = null,
+        CancellationToken cancellationToken = default
+    );
+
+    WithRawResponseTask<UpsertZuoraCreditBundleMappingResponse> UpsertZuoraCreditBundleMappingAsync(
+        UpsertZuoraCreditBundleMappingRequestBody request,
+        RequestOptions? options = null,
+        CancellationToken cancellationToken = default
+    );
+
+    WithRawResponseTask<DeleteZuoraCreditBundleMappingResponse> DeleteZuoraCreditBundleMappingAsync(
+        string mappingId,
         RequestOptions? options = null,
         CancellationToken cancellationToken = default
     );

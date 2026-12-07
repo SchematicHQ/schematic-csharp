@@ -41,6 +41,19 @@ public partial interface ICompaniesClient
         CancellationToken cancellationToken = default
     );
 
+    WithRawResponseTask<SetCompanyParentResponse> SetCompanyParentAsync(
+        string companyId,
+        SetCompanyParentRequestBody request,
+        RequestOptions? options = null,
+        CancellationToken cancellationToken = default
+    );
+
+    WithRawResponseTask<ClearCompanyParentResponse> ClearCompanyParentAsync(
+        string companyId,
+        RequestOptions? options = null,
+        CancellationToken cancellationToken = default
+    );
+
     WithRawResponseTask<CountCompaniesResponse> CountCompaniesAsync(
         CountCompaniesRequest request,
         RequestOptions? options = null,

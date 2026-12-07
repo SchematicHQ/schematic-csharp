@@ -21,10 +21,22 @@ public record ListCompaniesParams : IJsonOnDeserialized
     public bool? CancelAtPeriodEnd { get; set; }
 
     /// <summary>
+    /// Filter companies by their type label
+    /// </summary>
+    [JsonPropertyName("company_type")]
+    public string? CompanyType { get; set; }
+
+    /// <summary>
     /// Filter companies by one or more credit type IDs (each ID starts with bcrd_)
     /// </summary>
     [JsonPropertyName("credit_type_ids")]
     public IEnumerable<string>? CreditTypeIds { get; set; }
+
+    /// <summary>
+    /// If true, leave out companies that have a parent. Ignored when parent_id or ids is set.
+    /// </summary>
+    [JsonPropertyName("exclude_children")]
+    public bool? ExcludeChildren { get; set; }
 
     /// <summary>
     /// If true, filter companies that have a pending scheduled downgrade; if false, filter companies that do not
@@ -55,6 +67,12 @@ public record ListCompaniesParams : IJsonOnDeserialized
     /// </summary>
     [JsonPropertyName("offset")]
     public long? Offset { get; set; }
+
+    /// <summary>
+    /// Filter to the children of this company (starts with comp_)
+    /// </summary>
+    [JsonPropertyName("parent_id")]
+    public string? ParentId { get; set; }
 
     /// <summary>
     /// Filter companies by plan ID (starts with plan_)

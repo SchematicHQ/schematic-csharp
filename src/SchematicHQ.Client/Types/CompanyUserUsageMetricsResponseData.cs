@@ -12,6 +12,12 @@ public record CompanyUserUsageMetricsResponseData : IJsonOnDeserialized
         new Dictionary<string, JsonElement>();
 
     /// <summary>
+    /// Currencies the company's model calls were priced in within the window, the one with the most calls first; empty when none were priced
+    /// </summary>
+    [JsonPropertyName("cost_currencies")]
+    public IEnumerable<Currency> CostCurrencies { get; set; } = new List<Currency>();
+
+    /// <summary>
     /// End of the usage window (exclusive)
     /// </summary>
     [JsonPropertyName("end_time")]

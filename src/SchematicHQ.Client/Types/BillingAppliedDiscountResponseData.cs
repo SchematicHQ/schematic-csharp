@@ -11,6 +11,12 @@ public record BillingAppliedDiscountResponseData : IJsonOnDeserialized
     private readonly IDictionary<string, JsonElement> _extensionData =
         new Dictionary<string, JsonElement>();
 
+    /// <summary>
+    /// For a discount still to run, what it takes off a full period of the subscription's recurring lines, in minor units of currency. Usage billed in arrears is left out.
+    /// </summary>
+    [JsonPropertyName("amount_off_per_period")]
+    public long? AmountOffPerPeriod { get; set; }
+
     [JsonPropertyName("applies_to")]
     public required DiscountTarget AppliesTo { get; set; }
 
@@ -19,6 +25,12 @@ public record BillingAppliedDiscountResponseData : IJsonOnDeserialized
 
     [JsonPropertyName("created_at")]
     public required DateTime CreatedAt { get; set; }
+
+    /// <summary>
+    /// What amount_off_per_period is in: the subscription's currency when the discount starts.
+    /// </summary>
+    [JsonPropertyName("currency")]
+    public Currency? Currency { get; set; }
 
     [JsonPropertyName("discount")]
     public BillingDiscountResponseData? Discount { get; set; }
@@ -31,6 +43,9 @@ public record BillingAppliedDiscountResponseData : IJsonOnDeserialized
 
     [JsonPropertyName("id")]
     public required string Id { get; set; }
+
+    [JsonPropertyName("line_key")]
+    public string? LineKey { get; set; }
 
     /// <summary>
     /// How many billing periods the discount has taken money off.

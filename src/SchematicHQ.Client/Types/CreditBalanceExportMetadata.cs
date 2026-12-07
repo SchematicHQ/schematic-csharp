@@ -26,12 +26,6 @@ public record CreditBalanceExportMetadata : IJsonOnDeserialized
     [JsonPropertyName("company_id")]
     public string? CompanyId { get; set; }
 
-    /// <summary>
-    /// Account member emails to notify when the export completes; empty means the artifact is only retrievable via the API
-    /// </summary>
-    [JsonPropertyName("notification_email_recipient_email_addresses")]
-    public IEnumerable<string>? NotificationEmailRecipientEmailAddresses { get; set; }
-
     [JsonIgnore]
     public ReadOnlyAdditionalProperties AdditionalProperties { get; private set; } = new();
 

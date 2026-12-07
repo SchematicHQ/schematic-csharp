@@ -53,6 +53,12 @@ public record CompanyPlanCreditGrantView : IJsonOnDeserialized
     [JsonPropertyName("billing_credit_overdraft_limit")]
     public double? BillingCreditOverdraftLimit { get; set; }
 
+    [JsonPropertyName("billing_credit_overdraft_max_limit")]
+    public double? BillingCreditOverdraftMaxLimit { get; set; }
+
+    [JsonPropertyName("billing_credit_overdraft_user_controlled")]
+    public required bool BillingCreditOverdraftUserControlled { get; set; }
+
     [JsonPropertyName("billing_credit_postpaid_enabled")]
     public required bool BillingCreditPostpaidEnabled { get; set; }
 

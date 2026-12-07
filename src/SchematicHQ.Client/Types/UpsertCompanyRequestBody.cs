@@ -24,6 +24,12 @@ public record UpsertCompanyRequestBody : IJsonOnDeserialized
     public string? BasePlanPriceId { get; set; }
 
     /// <summary>
+    /// A label for the kind of company this is, such as account or store. Omit it or send it blank to leave the label unchanged.
+    /// </summary>
+    [JsonPropertyName("company_type")]
+    public string? CompanyType { get; set; }
+
+    /// <summary>
     /// If you know the Schematic ID, you can use that here instead of keys
     /// </summary>
     [JsonPropertyName("id")]
@@ -40,6 +46,18 @@ public record UpsertCompanyRequestBody : IJsonOnDeserialized
 
     [JsonPropertyName("name")]
     public string? Name { get; set; }
+
+    /// <summary>
+    /// Make this company a child of the company with this ID (starts with comp_). Send this or parent_keys, not both. Omit both to leave the parent unchanged.
+    /// </summary>
+    [JsonPropertyName("parent_company_id")]
+    public string? ParentCompanyId { get; set; }
+
+    /// <summary>
+    /// Make this company a child of the company with these keys. Send this or parent_company_id, not both. Omit both to leave the parent unchanged.
+    /// </summary>
+    [JsonPropertyName("parent_keys")]
+    public Dictionary<string, string>? ParentKeys { get; set; }
 
     [JsonPropertyName("prevent_key_remap")]
     public bool? PreventKeyRemap { get; set; }

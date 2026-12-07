@@ -13,6 +13,12 @@ public record CountCompanyUserUsageRequest
     public required string CompanyId { get; set; }
 
     /// <summary>
+    /// Currency to report cost in when metric is cost; defaults to the currency most of the company's priced model calls are in
+    /// </summary>
+    [JsonIgnore]
+    public Currency? Currency { get; set; }
+
+    /// <summary>
     /// End of the usage window (exclusive); defaults to now
     /// </summary>
     [JsonIgnore]

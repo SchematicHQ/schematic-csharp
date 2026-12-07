@@ -18,7 +18,7 @@ public record RenewalDestinationRequestBody : IJsonOnDeserialized
     public PlanPriceCadence? BillingPeriod { get; set; }
 
     /// <summary>
-    /// A published standard base plan in the plan group, priced in the custom plan's currency.
+    /// A published standard base plan, priced in the custom plan's currency.
     /// </summary>
     [JsonPropertyName("plan_id")]
     public required string PlanId { get; set; }

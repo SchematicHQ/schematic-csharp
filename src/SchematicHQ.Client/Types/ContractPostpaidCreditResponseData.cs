@@ -30,7 +30,7 @@ public record ContractPostpaidCreditResponseData : IJsonOnDeserialized
     public required double Debt { get; set; }
 
     /// <summary>
-    /// The plan grant's cap on credits drawn past zero. Null for no cap.
+    /// The most this credit may run past zero for the company: the plan grant's limit, the company's own limit within the plan's maximum, or a lower cap set for the company. Null for no limit.
     /// </summary>
     [JsonPropertyName("grant_cap")]
     public double? GrantCap { get; set; }

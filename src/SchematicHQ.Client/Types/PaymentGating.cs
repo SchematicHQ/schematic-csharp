@@ -8,6 +8,10 @@ namespace SchematicHQ.Client;
 [Serializable]
 public readonly record struct PaymentGating : IStringEnum
 {
+    public static readonly PaymentGating Default = new(Values.Default);
+
+    public static readonly PaymentGating FollowStripe = new(Values.FollowStripe);
+
     public static readonly PaymentGating KeepServing = new(Values.KeepServing);
 
     public static readonly PaymentGating RevokeAfter = new(Values.RevokeAfter);
@@ -108,6 +112,10 @@ public readonly record struct PaymentGating : IStringEnum
     [Serializable]
     public static class Values
     {
+        public const string Default = "default";
+
+        public const string FollowStripe = "follow_stripe";
+
         public const string KeepServing = "keep_serving";
 
         public const string RevokeAfter = "revoke_after";

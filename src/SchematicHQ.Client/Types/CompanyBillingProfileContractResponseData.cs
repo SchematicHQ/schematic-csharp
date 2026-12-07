@@ -68,6 +68,24 @@ public record CompanyBillingProfileContractResponseData : IJsonOnDeserialized
     [JsonPropertyName("payment_gating")]
     public required PaymentGating PaymentGating { get; set; }
 
+    /// <summary>
+    /// What payment_gating default resolves to for the company's plan, whether or not the contract sets its own rule. Set only when reading the contract on its own.
+    /// </summary>
+    [JsonPropertyName("payment_gating_default")]
+    public PaymentGating? PaymentGatingDefault { get; set; }
+
+    /// <summary>
+    /// What an unpaid invoice does to the company's access, with payment_gating default resolved through the company's plan: keep_serving on a custom plan, follow_stripe otherwise. Set only when reading the contract on its own.
+    /// </summary>
+    [JsonPropertyName("payment_gating_in_force")]
+    public PaymentGating? PaymentGatingInForce { get; set; }
+
+    /// <summary>
+    /// Whether payment_gating_in_force comes from the company's plan or is set on the contract. Set only when reading the contract on its own.
+    /// </summary>
+    [JsonPropertyName("payment_gating_source")]
+    public PaymentGatingSource? PaymentGatingSource { get; set; }
+
     [JsonPropertyName("payment_method_id")]
     public string? PaymentMethodId { get; set; }
 
@@ -85,6 +103,12 @@ public record CompanyBillingProfileContractResponseData : IJsonOnDeserialized
 
     [JsonPropertyName("purchase_order")]
     public string? PurchaseOrder { get; set; }
+
+    /// <summary>
+    /// The company's Stripe subscription while it is unpaid: past due, or unpaid or canceled while the contract kept the company's plan. Set only when reading the company's default contract that Stripe bills.
+    /// </summary>
+    [JsonPropertyName("stripe_unpaid")]
+    public ContractStripeUnpaidResponseData? StripeUnpaid { get; set; }
 
     [JsonPropertyName("updated_at")]
     public required DateTime UpdatedAt { get; set; }
