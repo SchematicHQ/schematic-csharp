@@ -28,7 +28,8 @@ namespace SchematicHQ.Client.Test
                     CreatedAt = DateTime.UtcNow,
                     UpdatedAt = DateTime.UtcNow,
                     EnvironmentId = "test-env-id",
-                    UserCount = 1
+                    UserCount = 1,
+                    ChildrenCount = 0
                 }
             };
             var serializedResponse = JsonSerializer.Serialize(response, new JsonSerializerOptions { WriteIndented = true });

@@ -18,7 +18,13 @@ public record BillingDiscountResponseData : IJsonOnDeserialized
     public long? AmountOff { get; set; }
 
     /// <summary>
-    /// What the discount reduces: the plan base price, or the whole subscription after any discount on a line.
+    /// How many subscriptions the discount was applied to, ended ones included. Set when listing or reading discounts.
+    /// </summary>
+    [JsonPropertyName("applied_count")]
+    public long? AppliedCount { get; set; }
+
+    /// <summary>
+    /// What the discount reduces: the plan base price, one line, or the whole subscription after any discount on a line.
     /// </summary>
     [JsonPropertyName("applies_to")]
     public required DiscountTarget AppliesTo { get; set; }
@@ -41,6 +47,13 @@ public record BillingDiscountResponseData : IJsonOnDeserialized
     [JsonPropertyName("description")]
     public string? Description { get; set; }
 
+    /// <summary>
+    /// What the discount has taken off invoices, one total per currency, in minor units. Filled when listing or reading discounts.
+    /// </summary>
+    [JsonPropertyName("discounted_to_date")]
+    public IEnumerable<BillingDiscountAmountResponseData> DiscountedToDate { get; set; } =
+        new List<BillingDiscountAmountResponseData>();
+
     [JsonPropertyName("duration")]
     public required DiscountDuration Duration { get; set; }
 
@@ -55,6 +68,12 @@ public record BillingDiscountResponseData : IJsonOnDeserialized
 
     [JsonPropertyName("kind")]
     public required DiscountKind Kind { get; set; }
+
+    /// <summary>
+    /// For a discount on one line, the line: feature:, addon:, credit::grant_billed or credit::arrears.
+    /// </summary>
+    [JsonPropertyName("line_key")]
+    public string? LineKey { get; set; }
 
     [JsonPropertyName("name")]
     public required string Name { get; set; }

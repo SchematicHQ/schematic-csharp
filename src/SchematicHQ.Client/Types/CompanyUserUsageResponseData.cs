@@ -12,6 +12,12 @@ public record CompanyUserUsageResponseData : IJsonOnDeserialized
         new Dictionary<string, JsonElement>();
 
     /// <summary>
+    /// The currency every value is in when metric is cost; null for the other metrics, and when the company has no priced model calls in the window
+    /// </summary>
+    [JsonPropertyName("currency")]
+    public Currency? Currency { get; set; }
+
+    /// <summary>
     /// End of the usage window (exclusive)
     /// </summary>
     [JsonPropertyName("end_time")]

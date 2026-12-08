@@ -24,12 +24,6 @@ public record AuditLogExportMetadata : IJsonOnDeserialized
     public DateTime? EndTime { get; set; }
 
     /// <summary>
-    /// Account member emails to notify when the export completes; empty means the artifact is only retrievable via the API
-    /// </summary>
-    [JsonPropertyName("notification_email_recipient_email_addresses")]
-    public IEnumerable<string>? NotificationEmailRecipientEmailAddresses { get; set; }
-
-    /// <summary>
     /// Free-text search over audit log entries
     /// </summary>
     [JsonPropertyName("q")]

@@ -82,6 +82,25 @@ public partial interface ICreditsClient
         CancellationToken cancellationToken = default
     );
 
+    WithRawResponseTask<ListCompanyCreditOverdraftsResponse> ListCompanyCreditOverdraftsAsync(
+        ListCompanyCreditOverdraftsRequest request,
+        RequestOptions? options = null,
+        CancellationToken cancellationToken = default
+    );
+
+    WithRawResponseTask<SaveCompanyCreditOverdraftResponse> SaveCompanyCreditOverdraftAsync(
+        SaveCompanyCreditOverdraftRequestBody request,
+        RequestOptions? options = null,
+        CancellationToken cancellationToken = default
+    );
+
+    WithRawResponseTask DeleteCompanyCreditOverdraftAsync(
+        string companyId,
+        string creditId,
+        RequestOptions? options = null,
+        CancellationToken cancellationToken = default
+    );
+
     WithRawResponseTask<CountBillingCreditsResponse> CountBillingCreditsAsync(
         CountBillingCreditsRequest request,
         RequestOptions? options = null,

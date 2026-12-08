@@ -56,6 +56,12 @@ public partial interface IBillingClient
         CancellationToken cancellationToken = default
     );
 
+    WithRawResponseTask<GetDiscountResponse> GetDiscountAsync(
+        string discountId,
+        RequestOptions? options = null,
+        CancellationToken cancellationToken = default
+    );
+
     WithRawResponseTask<UpdateDiscountResponse> UpdateDiscountAsync(
         string discountId,
         UpsertDiscountRequestBody request,
@@ -64,6 +70,12 @@ public partial interface IBillingClient
     );
 
     WithRawResponseTask<ArchiveDiscountResponse> ArchiveDiscountAsync(
+        string discountId,
+        RequestOptions? options = null,
+        CancellationToken cancellationToken = default
+    );
+
+    WithRawResponseTask<GetDiscountUsageResponse> GetDiscountUsageAsync(
         string discountId,
         RequestOptions? options = null,
         CancellationToken cancellationToken = default
@@ -247,6 +259,12 @@ public partial interface IBillingClient
     );
 
     WithRawResponseTask<MoveToDefaultPlanResponse> MoveToDefaultPlanAsync(
+        string companyId,
+        RequestOptions? options = null,
+        CancellationToken cancellationToken = default
+    );
+
+    WithRawResponseTask<MoveStripeToDefaultPlanResponse> MoveStripeToDefaultPlanAsync(
         string companyId,
         RequestOptions? options = null,
         CancellationToken cancellationToken = default

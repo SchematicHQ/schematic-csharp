@@ -69,6 +69,12 @@ public record PublishPlanVersionRequestBody : IJsonOnDeserialized
     public long? DaysUntilDue { get; set; }
 
     /// <summary>
+    /// Discounts the subscription a custom plan's first publish starts carries from its first invoice, by discount_id or defined inline with new. Only when Schematic bills the company, and not with a trial.
+    /// </summary>
+    [JsonPropertyName("discounts")]
+    public IEnumerable<SetDiscount>? Discounts { get; set; }
+
+    /// <summary>
     /// When a custom plan that doesn't renew ends: the subscription is canceled, the company moves to the fallback plan, and no renewal invoice is raised. Required when the version's renewal_policy is expire_to_default, and refused otherwise. Moved back to the last renewal on or before it, which must leave at least one whole billing period. Only honored on a first publish that starts a subscription.
     /// </summary>
     [JsonPropertyName("end_date")]
@@ -78,7 +84,7 @@ public record PublishPlanVersionRequestBody : IJsonOnDeserialized
     public IEnumerable<string> ExcludedCompanyIds { get; set; } = new List<string>();
 
     /// <summary>
-    /// With payment_gating revoke_after, how many days past due an invoice may go before the company loses the plan. 0 revokes at once. Only applies when Schematic bills the company. Applies to the company's contract and never creates a plan version. Omitted keeps the contract's setting.
+    /// With payment_gating revoke_after, how many days past due an invoice may go before the company loses the plan. 0 revokes at once. Only when Schematic bills the company. Applies to the company's contract and never creates a plan version. Omitted keeps the contract's setting.
     /// </summary>
     [JsonPropertyName("gating_days")]
     public long? GatingDays { get; set; }
@@ -87,7 +93,7 @@ public record PublishPlanVersionRequestBody : IJsonOnDeserialized
     public required PlanVersionMigrationStrategy MigrationStrategy { get; set; }
 
     /// <summary>
-    /// What happens to the company's access when an invoice passes its due date: keep_serving keeps the plan and marks the subscription past due; revoke_after takes the plan away after gating_days. Only applies when Schematic bills the company, to every invoice on its contract, and never creates a plan version. Omitted keeps the contract's setting, which is keep_serving unless changed.
+    /// What happens to the company's access when an invoice passes its due date. keep_serving keeps the plan and marks the subscription past due. revoke_after takes the plan away after gating_days, only when Schematic bills the company. When Stripe bills it, follow_stripe leaves access to the subscription's status, as on a standard plan, and default follows the plan, which keeps serving on a custom plan. Applies to every invoice on the company's contract and never creates a plan version. Omitted keeps the contract's setting.
     /// </summary>
     [JsonPropertyName("payment_gating")]
     public PaymentGating? PaymentGating { get; set; }

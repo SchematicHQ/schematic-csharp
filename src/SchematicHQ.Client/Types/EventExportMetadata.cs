@@ -42,12 +42,6 @@ public record EventExportMetadata : IJsonOnDeserialized
     public string? FlagId { get; set; }
 
     /// <summary>
-    /// Account member emails to notify when the export completes; empty means the artifact is only retrievable via the API
-    /// </summary>
-    [JsonPropertyName("notification_email_recipient_email_addresses")]
-    public IEnumerable<string>? NotificationEmailRecipientEmailAddresses { get; set; }
-
-    /// <summary>
     /// Restrict the export to events captured at or after this time
     /// </summary>
     [JsonPropertyName("start_time")]

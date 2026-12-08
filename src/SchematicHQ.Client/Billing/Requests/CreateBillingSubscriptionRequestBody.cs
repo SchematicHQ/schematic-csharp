@@ -18,6 +18,12 @@ public record CreateBillingSubscriptionRequestBody
     [JsonPropertyName("cancel_at_period_end")]
     public required bool CancelAtPeriodEnd { get; set; }
 
+    /// <summary>
+    /// Why the provider canceled the subscription, such as payment_failed.
+    /// </summary>
+    [JsonPropertyName("cancellation_reason")]
+    public string? CancellationReason { get; set; }
+
     [JsonPropertyName("company_id")]
     public string? CompanyId { get; set; }
 

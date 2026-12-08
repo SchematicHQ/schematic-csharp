@@ -34,6 +34,18 @@ public record CompanyDetailResponseData : IJsonOnDeserialized
     public IEnumerable<BillingSubscriptionView> BillingSubscriptions { get; set; } =
         new List<BillingSubscriptionView>();
 
+    /// <summary>
+    /// How many companies have this company as their parent.
+    /// </summary>
+    [JsonPropertyName("children_count")]
+    public required long ChildrenCount { get; set; }
+
+    /// <summary>
+    /// A label for the kind of company this is, such as account or store.
+    /// </summary>
+    [JsonPropertyName("company_type")]
+    public string? CompanyType { get; set; }
+
     [JsonPropertyName("created_at")]
     public required DateTime CreatedAt { get; set; }
 
@@ -75,6 +87,12 @@ public record CompanyDetailResponseData : IJsonOnDeserialized
     [JsonPropertyName("name")]
     public required string Name { get; set; }
 
+    /// <summary>
+    /// The company this company belongs to. Null when it has no parent.
+    /// </summary>
+    [JsonPropertyName("parent")]
+    public CompanyParentResponseData? Parent { get; set; }
+
     [JsonPropertyName("payment_methods")]
     public IEnumerable<PaymentMethodResponseData> PaymentMethods { get; set; } =
         new List<PaymentMethodResponseData>();
@@ -93,6 +111,12 @@ public record CompanyDetailResponseData : IJsonOnDeserialized
 
     [JsonPropertyName("scheduled_downgrade")]
     public ScheduledDowngradeResponseData? ScheduledDowngrade { get; set; }
+
+    /// <summary>
+    /// What the company's subscriptions disagree on, such as two base plans. Absent when they agree.
+    /// </summary>
+    [JsonPropertyName("subscription_conflicts")]
+    public IEnumerable<SubscriptionConflictResponseData>? SubscriptionConflicts { get; set; }
 
     /// <summary>
     /// A map of trait names to trait values

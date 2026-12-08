@@ -23,6 +23,9 @@ public record WhoAmIResponseData : IJsonOnDeserialized
     [JsonPropertyName("api_key_id")]
     public string? ApiKeyId { get; set; }
 
+    [JsonPropertyName("client")]
+    public WhoAmIClientResponseData? Client { get; set; }
+
     [JsonPropertyName("environment_id")]
     public string? EnvironmentId { get; set; }
 

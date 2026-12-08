@@ -62,8 +62,21 @@ public record BillingNativeSubscriptionLineResponseData : IJsonOnDeserialized
     [JsonPropertyName("id")]
     public required string Id { get; set; }
 
+    /// <summary>
+    /// The credits the plan grants inside its price, which are no line of their own. Empty except on the base line.
+    /// </summary>
+    [JsonPropertyName("included_credits")]
+    public IEnumerable<BillingNativeIncludedCreditResponseData> IncludedCredits { get; set; } =
+        new List<BillingNativeIncludedCreditResponseData>();
+
     [JsonPropertyName("kind")]
     public required LineKind Kind { get; set; }
+
+    /// <summary>
+    /// What a discount on just this line names it by: feature:, addon: or credit::grant_billed. Null on the plan's own price.
+    /// </summary>
+    [JsonPropertyName("line_key")]
+    public string? LineKey { get; set; }
 
     [JsonPropertyName("quantity")]
     public required long Quantity { get; set; }

@@ -18,7 +18,7 @@ public record UpsertDiscountRequestBody : IJsonOnDeserialized
     public long? AmountOff { get; set; }
 
     /// <summary>
-    /// What the discount reduces: the plan base price, or the whole subscription after any discount on a line.
+    /// What the discount reduces: the plan base price, one line, or the whole subscription after any discount on a line.
     /// </summary>
     [JsonPropertyName("applies_to")]
     public required DiscountTarget AppliesTo { get; set; }
@@ -46,6 +46,12 @@ public record UpsertDiscountRequestBody : IJsonOnDeserialized
 
     [JsonPropertyName("kind")]
     public required DiscountKind Kind { get; set; }
+
+    /// <summary>
+    /// For a discount on one line, the line: feature: for the plan's line for that feature, such as seats, addon: for an add-on's price, one-time charges included, credit::grant_billed for the plan's grant of a credit billed per credit, or credit::arrears for that credit's usage billed in arrears past its grant. It follows the subscription through plan changes.
+    /// </summary>
+    [JsonPropertyName("line_key")]
+    public string? LineKey { get; set; }
 
     [JsonPropertyName("name")]
     public required string Name { get; set; }

@@ -11,6 +11,12 @@ public record CompanyResponseData : IJsonOnDeserialized
     private readonly IDictionary<string, JsonElement> _extensionData =
         new Dictionary<string, JsonElement>();
 
+    /// <summary>
+    /// A label for the kind of company this is, such as account or store.
+    /// </summary>
+    [JsonPropertyName("company_type")]
+    public string? CompanyType { get; set; }
+
     [JsonPropertyName("created_at")]
     public required DateTime CreatedAt { get; set; }
 

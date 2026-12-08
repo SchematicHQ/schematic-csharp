@@ -3918,8 +3918,9 @@ public partial class EntitlementsClient : IEntitlementsClient
         CancellationToken cancellationToken = default
     )
     {
-        var _queryString = new SchematicHQ.Client.Core.QueryStringBuilder.Builder(capacity: 7)
+        var _queryString = new SchematicHQ.Client.Core.QueryStringBuilder.Builder(capacity: 8)
             .Add("company_id", request.CompanyId)
+            .Add("currency", request.Currency)
             .Add("end_time", request.EndTime)
             .Add("feature_id", request.FeatureId)
             .Add("metric", request.Metric)
@@ -4068,8 +4069,9 @@ public partial class EntitlementsClient : IEntitlementsClient
         CancellationToken cancellationToken = default
     )
     {
-        var _queryString = new SchematicHQ.Client.Core.QueryStringBuilder.Builder(capacity: 7)
+        var _queryString = new SchematicHQ.Client.Core.QueryStringBuilder.Builder(capacity: 8)
             .Add("company_id", request.CompanyId)
+            .Add("currency", request.Currency)
             .Add("end_time", request.EndTime)
             .Add("feature_id", request.FeatureId)
             .Add("metric", request.Metric)
@@ -4909,9 +4911,10 @@ public partial class EntitlementsClient : IEntitlementsClient
     ///     new ListCompanyUserUsageRequest
     ///     {
     ///         CompanyId = "company_id",
+    ///         Currency = Currency.Aed,
     ///         EndTime = new DateTime(2024, 01, 15, 09, 30, 00, 000),
     ///         FeatureId = "feature_id",
-    ///         Metric = UserUsageMetric.Credits,
+    ///         Metric = UserUsageMetric.Cost,
     ///         Limit = 1000000,
     ///         Offset = 1000000,
     ///         StartTime = new DateTime(2024, 01, 15, 09, 30, 00, 000),
@@ -4934,9 +4937,10 @@ public partial class EntitlementsClient : IEntitlementsClient
     ///     new CountCompanyUserUsageRequest
     ///     {
     ///         CompanyId = "company_id",
+    ///         Currency = Currency.Aed,
     ///         EndTime = new DateTime(2024, 01, 15, 09, 30, 00, 000),
     ///         FeatureId = "feature_id",
-    ///         Metric = UserUsageMetric.Credits,
+    ///         Metric = UserUsageMetric.Cost,
     ///         Limit = 1000000,
     ///         Offset = 1000000,
     ///         StartTime = new DateTime(2024, 01, 15, 09, 30, 00, 000),

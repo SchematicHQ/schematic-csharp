@@ -42,12 +42,6 @@ public record CreditLedgerExportMetadata : IJsonOnDeserialized
     public string? FeatureId { get; set; }
 
     /// <summary>
-    /// Account member emails to notify when the export completes; empty means the artifact is only retrievable via the API
-    /// </summary>
-    [JsonPropertyName("notification_email_recipient_email_addresses")]
-    public IEnumerable<string>? NotificationEmailRecipientEmailAddresses { get; set; }
-
-    /// <summary>
     /// Restrict the export to ledger entries drawn by this track or inference event, using the event ID that POST /events returned for it
     /// </summary>
     [JsonPropertyName("source_event_id")]

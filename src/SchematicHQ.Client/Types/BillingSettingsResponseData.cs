@@ -23,6 +23,12 @@ public record BillingSettingsResponseData : IJsonOnDeserialized
     [JsonPropertyName("invoice_reply_to_email")]
     public string? InvoiceReplyToEmail { get; set; }
 
+    /// <summary>
+    /// Whether Schematic can bill new plans in this environment.
+    /// </summary>
+    [JsonPropertyName("schematic_billing_enabled")]
+    public required bool SchematicBillingEnabled { get; set; }
+
     [JsonIgnore]
     public ReadOnlyAdditionalProperties AdditionalProperties { get; private set; } = new();
 

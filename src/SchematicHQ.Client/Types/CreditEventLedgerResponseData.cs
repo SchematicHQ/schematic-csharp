@@ -35,6 +35,18 @@ public record CreditEventLedgerResponseData : IJsonOnDeserialized
     [JsonPropertyName("company_id")]
     public required string CompanyId { get; set; }
 
+    /// <summary>
+    /// The inference call's cost as a decimal amount in cost_currency (dollars, not cents, for usd). Absent unless one priced inference event drew the row. A draw that spans several grants repeats the whole cost on each row.
+    /// </summary>
+    [JsonPropertyName("cost")]
+    public string? Cost { get; set; }
+
+    /// <summary>
+    /// Lowercase ISO currency code for cost. Absent when cost is.
+    /// </summary>
+    [JsonPropertyName("cost_currency")]
+    public string? CostCurrency { get; set; }
+
     [JsonPropertyName("credit")]
     public BillingCreditLedgerResponseData? Credit { get; set; }
 

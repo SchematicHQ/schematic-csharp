@@ -13,10 +13,22 @@ public record CountCompaniesRequest
     public bool? CancelAtPeriodEnd { get; set; }
 
     /// <summary>
+    /// Filter companies by their type label
+    /// </summary>
+    [JsonIgnore]
+    public string? CompanyType { get; set; }
+
+    /// <summary>
     /// Filter companies by one or more credit type IDs (each ID starts with bcrd_)
     /// </summary>
     [JsonIgnore]
     public IEnumerable<string> CreditTypeIds { get; set; } = new List<string>();
+
+    /// <summary>
+    /// If true, leave out companies that have a parent. Ignored when parent_id or ids is set.
+    /// </summary>
+    [JsonIgnore]
+    public bool? ExcludeChildren { get; set; }
 
     /// <summary>
     /// If true, filter companies that have a pending scheduled downgrade; if false, filter companies that do not
@@ -35,6 +47,12 @@ public record CountCompaniesRequest
     /// </summary>
     [JsonIgnore]
     public bool? MonetizedSubscriptions { get; set; }
+
+    /// <summary>
+    /// Filter to the children of this company (starts with comp_)
+    /// </summary>
+    [JsonIgnore]
+    public string? ParentId { get; set; }
 
     /// <summary>
     /// Filter companies by plan ID (starts with plan_)

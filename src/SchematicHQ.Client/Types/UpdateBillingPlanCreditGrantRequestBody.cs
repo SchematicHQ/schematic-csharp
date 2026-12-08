@@ -99,6 +99,18 @@ public record UpdateBillingPlanCreditGrantRequestBody : IJsonOnDeserialized
     public double? OverdraftLimit { get; set; }
 
     /// <summary>
+    /// Optional highest overdraft limit a company may set for itself, in credits. When overdraft_user_controlled is true, requires an overdraft_limit no higher than it. Send null to let a company pick any limit.
+    /// </summary>
+    [JsonPropertyName("overdraft_max_limit")]
+    public double? OverdraftMaxLimit { get; set; }
+
+    /// <summary>
+    /// Whether companies on this plan may set their own overdraft limit for this credit. When true, overdraft_limit is the default for a company that has not set one.
+    /// </summary>
+    [JsonPropertyName("overdraft_user_controlled")]
+    public bool? OverdraftUserControlled { get; set; }
+
+    /// <summary>
     /// Whether consumption may continue past a zero balance. When false (the default) the flag check denies once the balance is exhausted, which is the existing behavior. When true, consumption continues and accrues at postpaid_rate_per_unit, settled on arrears_cadence. Intended for invoice-billed customers on net terms, who have no card for auto top-up to charge.
     /// </summary>
     [JsonPropertyName("postpaid_enabled")]

@@ -10,6 +10,8 @@ public readonly record struct DiscountTarget : IStringEnum
 {
     public static readonly DiscountTarget Base = new(Values.Base);
 
+    public static readonly DiscountTarget Line = new(Values.Line);
+
     public static readonly DiscountTarget Subscription = new(Values.Subscription);
 
     public DiscountTarget(string value)
@@ -109,6 +111,8 @@ public readonly record struct DiscountTarget : IStringEnum
     public static class Values
     {
         public const string Base = "base";
+
+        public const string Line = "line";
 
         public const string Subscription = "subscription";
     }
