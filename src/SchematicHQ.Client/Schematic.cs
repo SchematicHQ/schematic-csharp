@@ -1290,7 +1290,7 @@ public partial class Schematic
         {
             // A zero timeout means cache-only: answer from whatever an earlier
             // check already warmed, and never wait on the socket.
-            var cachedOnly = await _datastreamClient.GetCachedCompany(company);
+            var cachedOnly = await _datastreamClient.GetCachedCompanyWithoutParent(company);
             if (cachedOnly != null && !string.IsNullOrEmpty(cachedOnly.Id))
             {
                 return cachedOnly.Id;
@@ -1299,7 +1299,7 @@ public partial class Schematic
         }
 
         // Already cached by an earlier check or prewarm.
-        var cached = await _datastreamClient.GetCachedCompany(company);
+        var cached = await _datastreamClient.GetCachedCompanyWithoutParent(company);
         if (cached != null && !string.IsNullOrEmpty(cached.Id))
         {
             return cached.Id;
@@ -1316,7 +1316,7 @@ public partial class Schematic
             if (_closing) return null;
             try
             {
-                var resolved = await _datastreamClient.ResolveCompany(company);
+                var resolved = await _datastreamClient.ResolveCompanyWithoutParent(company);
                 if (resolved != null && !string.IsNullOrEmpty(resolved.Id))
                 {
                     return resolved.Id;
