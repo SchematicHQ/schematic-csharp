@@ -177,6 +177,12 @@ public record BillingPlanCreditGrantResponseData : IJsonOnDeserialized
     public string? PostpaidRatePerUnitDecimal { get; set; }
 
     /// <summary>
+    /// Whether companies on this plan may turn billing in arrears off for this credit, which stops their usage at a zero balance. An admin can also turn it off or back on for one company, and the company can change it again.
+    /// </summary>
+    [JsonPropertyName("postpaid_user_controlled")]
+    public required bool PostpaidUserControlled { get; set; }
+
+    /// <summary>
     /// The Stripe price a billed grant bills through. Minted when the plan version is published.
     /// </summary>
     [JsonPropertyName("price")]

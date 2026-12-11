@@ -14,6 +14,8 @@ public readonly record struct PlanVersionStatus : IStringEnum
 
     public static readonly PlanVersionStatus Archived = new(Values.Archived);
 
+    public static readonly PlanVersionStatus Scheduled = new(Values.Scheduled);
+
     public PlanVersionStatus(string value)
     {
         Value = value;
@@ -115,5 +117,7 @@ public readonly record struct PlanVersionStatus : IStringEnum
         public const string Draft = "draft";
 
         public const string Archived = "archived";
+
+        public const string Scheduled = "scheduled";
     }
 }

@@ -111,6 +111,12 @@ public record FeatureUsageResponseData : IJsonOnDeserialized
     public bool? HasValidAllocation { get; set; }
 
     /// <summary>
+    /// The parent company the entitlement comes from, when the company holds none of its own for the feature. Null otherwise.
+    /// </summary>
+    [JsonPropertyName("inherited_from_company_id")]
+    public string? InheritedFromCompanyId { get; set; }
+
+    /// <summary>
     /// Whether this is an unlimited allocation
     /// </summary>
     [JsonPropertyName("is_unlimited")]

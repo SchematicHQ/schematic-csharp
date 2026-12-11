@@ -134,6 +134,9 @@ public record PlanGroupDetailResponseData : IJsonOnDeserialized
     [JsonPropertyName("trial_payment_method_required")]
     public bool? TrialPaymentMethodRequired { get; set; }
 
+    [JsonPropertyName("upgrade_activation")]
+    public required UpgradeActivation UpgradeActivation { get; set; }
+
     [JsonIgnore]
     public ReadOnlyAdditionalProperties AdditionalProperties { get; private set; } = new();
 

@@ -24,6 +24,9 @@ public record CompanyBillingDetailsResponseData : IJsonOnDeserialized
     [JsonPropertyName("email")]
     public string? Email { get; set; }
 
+    [JsonPropertyName("legal_name")]
+    public string? LegalName { get; set; }
+
     [JsonPropertyName("phone")]
     public string? Phone { get; set; }
 

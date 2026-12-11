@@ -51,9 +51,21 @@ public partial interface IPlanmigrationsClient
         CancellationToken cancellationToken = default
     );
 
+    WithRawResponseTask<ReopenNextTermResponse> ReopenNextTermAsync(
+        string planVersionMigrationId,
+        RequestOptions? options = null,
+        CancellationToken cancellationToken = default
+    );
+
     WithRawResponseTask<RetryMigrationResponse> RetryMigrationAsync(
         string planVersionMigrationId,
         RetryMigrationRequestBody request,
+        RequestOptions? options = null,
+        CancellationToken cancellationToken = default
+    );
+
+    WithRawResponseTask<RetryNextTermResponse> RetryNextTermAsync(
+        string planVersionMigrationId,
         RequestOptions? options = null,
         CancellationToken cancellationToken = default
     );

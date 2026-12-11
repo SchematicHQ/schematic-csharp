@@ -15,6 +15,12 @@ public record CustomPlanBillingResponseData : IJsonOnDeserialized
     public required CustomPlanActivationStrategy ActivationStrategy { get; set; }
 
     /// <summary>
+    /// True while a first publish waits for its billing_start_date. No subscription exists yet, the company stays on its current plan, and the subscription starts on that date. Cancel it with the cancel endpoint.
+    /// </summary>
+    [JsonPropertyName("awaiting_start")]
+    public required bool AwaitingStart { get; set; }
+
+    /// <summary>
     /// The billing period renewal date pinned when the subscription started, when one was set. When no invoice exists yet, the first invoice is raised on this date.
     /// </summary>
     [JsonPropertyName("billing_cycle_anchor")]
@@ -27,7 +33,7 @@ public record CustomPlanBillingResponseData : IJsonOnDeserialized
     public string? BillingEntityId { get; set; }
 
     /// <summary>
-    /// The date the contract term starts, when the operator pinned one. A past date was backdated onto the subscription so the first period runs from the contract date rather than from finalization.
+    /// The date the contract term starts, when the operator pinned one. A past date was backdated onto the subscription so the first period runs from the contract date rather than from finalization. While awaiting_start is true, the date the subscription will start.
     /// </summary>
     [JsonPropertyName("billing_start_date")]
     public DateTime? BillingStartDate { get; set; }
@@ -38,8 +44,20 @@ public record CustomPlanBillingResponseData : IJsonOnDeserialized
     [JsonPropertyName("checkout_id")]
     public string? CheckoutId { get; set; }
 
+    /// <summary>
+    /// How the invoices this record covers are collected: sent to the customer, or charged to the payment method on file.
+    /// </summary>
+    [JsonPropertyName("collection_method")]
+    public required BillingCollectionMethod CollectionMethod { get; set; }
+
     [JsonPropertyName("company_id")]
     public required string CompanyId { get; set; }
+
+    /// <summary>
+    /// The Stripe coupon this record applies, when it has one.
+    /// </summary>
+    [JsonPropertyName("coupon_external_id")]
+    public string? CouponExternalId { get; set; }
 
     [JsonPropertyName("created_at")]
     public required DateTime CreatedAt { get; set; }

@@ -17,6 +17,12 @@ public record PendingMigrationResponseData : IJsonOnDeserialized
     [JsonPropertyName("effective_at")]
     public DateTime? EffectiveAt { get; set; }
 
+    /// <summary>
+    /// For a next term (term next_term) whose version doesn't renew, when the term ends and the subscription is canceled. Null when it renews, and for a change to the current term.
+    /// </summary>
+    [JsonPropertyName("ends_at")]
+    public DateTime? EndsAt { get; set; }
+
     [JsonPropertyName("migration_id")]
     public required string MigrationId { get; set; }
 
@@ -37,6 +43,12 @@ public record PendingMigrationResponseData : IJsonOnDeserialized
     /// </summary>
     [JsonPropertyName("strategy")]
     public required PlanVersionMigrationStrategy Strategy { get; set; }
+
+    /// <summary>
+    /// Whether the move changes the company's current term (current_term) or starts its next term as a new version of its custom plan (next_term). A next term starts at effective_at.
+    /// </summary>
+    [JsonPropertyName("term")]
+    public required PlanVersionTerm Term { get; set; }
 
     [JsonPropertyName("to_plan_id")]
     public required string ToPlanId { get; set; }

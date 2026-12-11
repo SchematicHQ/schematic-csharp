@@ -12,6 +12,12 @@ public record ZuoraIntegrationConfig : IJsonOnDeserialized
         new Dictionary<string, JsonElement>();
 
     /// <summary>
+    /// The company_type label written to each Zuora account's company
+    /// </summary>
+    [JsonPropertyName("account_company_type")]
+    public string? AccountCompanyType { get; set; }
+
+    /// <summary>
     /// REST endpoint of the connected Zuora tenant, such as https://rest.zuora.com
     /// </summary>
     [JsonPropertyName("base_url")]
@@ -30,6 +36,12 @@ public record ZuoraIntegrationConfig : IJsonOnDeserialized
     public DateTime? CalloutSigningSecretSetAt { get; set; }
 
     /// <summary>
+    /// The company_type label written to child companies, from keyed subscriptions or child Zuora accounts
+    /// </summary>
+    [JsonPropertyName("child_company_type")]
+    public string? ChildCompanyType { get; set; }
+
+    /// <summary>
     /// OAuth client ID Schematic uses to authenticate with the Zuora tenant
     /// </summary>
     [JsonPropertyName("client_id")]
@@ -40,6 +52,18 @@ public record ZuoraIntegrationConfig : IJsonOnDeserialized
     /// </summary>
     [JsonPropertyName("has_callout_signing_secret")]
     public required bool HasCalloutSigningSecret { get; set; }
+
+    /// <summary>
+    /// Whether each Zuora child account imports as a child company of its top-level account
+    /// </summary>
+    [JsonPropertyName("import_account_hierarchy")]
+    public bool? ImportAccountHierarchy { get; set; }
+
+    /// <summary>
+    /// The Zuora subscription field whose value keys the child company a subscription imports as; absent when subscriptions import onto their account's company
+    /// </summary>
+    [JsonPropertyName("subscription_company_key_field")]
+    public string? SubscriptionCompanyKeyField { get; set; }
 
     [JsonIgnore]
     public ReadOnlyAdditionalProperties AdditionalProperties { get; private set; } = new();

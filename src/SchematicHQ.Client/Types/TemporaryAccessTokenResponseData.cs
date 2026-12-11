@@ -32,6 +32,13 @@ public record TemporaryAccessTokenResponseData : IJsonOnDeserialized
     [JsonPropertyName("resource_type")]
     public string ResourceType { get; set; } = "company";
 
+    /// <summary>
+    /// The scopes that limit what the token can reach, as named in the request's scopes.
+    /// </summary>
+    [JsonPropertyName("scopes")]
+    public Dictionary<string, Dictionary<string, string>> Scopes { get; set; } =
+        new Dictionary<string, Dictionary<string, string>>();
+
     [JsonPropertyName("updated_at")]
     public required DateTime UpdatedAt { get; set; }
 

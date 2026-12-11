@@ -7,6 +7,12 @@ namespace SchematicHQ.Client;
 public record UpdateCatalogConfigurationRequestBody
 {
     /// <summary>
+    /// Who bills this catalog's plans in the request environment: stripe or schematic. The catalog then offers only the plans, add-ons and credit bundles that provider bills, and plans that bill nothing. Send null to offer them all.
+    /// </summary>
+    [JsonPropertyName("billing_provider")]
+    public BillingProviderType? BillingProvider { get; set; }
+
+    /// <summary>
     /// Credit types buyers may purchase in any amount, one entry per credit type, replacing the request environment's rules. An empty list turns the rule off.
     /// </summary>
     [JsonPropertyName("custom_credit_amounts")]

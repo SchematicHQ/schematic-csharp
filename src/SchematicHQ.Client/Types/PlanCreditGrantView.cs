@@ -68,6 +68,9 @@ public record PlanCreditGrantView : IJsonOnDeserialized
     [JsonPropertyName("billing_credit_postpaid_rate_per_unit_decimal")]
     public string? BillingCreditPostpaidRatePerUnitDecimal { get; set; }
 
+    [JsonPropertyName("billing_credit_postpaid_user_controlled")]
+    public required bool BillingCreditPostpaidUserControlled { get; set; }
+
     [JsonPropertyName("billing_mode")]
     public required BillingPlanCreditGrantBillingMode BillingMode { get; set; }
 
