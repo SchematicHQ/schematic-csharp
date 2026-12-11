@@ -31,6 +31,12 @@ public record UpdatePlanBundleRequestBody
     [JsonPropertyName("renewal_policy")]
     public RenewalPolicy? RenewalPolicy { get; set; }
 
+    /// <summary>
+    /// Which term of a custom plan the edit changes when no plan_version_id names it: current_term, the default, or next_term, which drafts from the staged next term. Refused when the plan's open draft is for the other term.
+    /// </summary>
+    [JsonPropertyName("term")]
+    public PlanVersionTerm? Term { get; set; }
+
     /// <inheritdoc />
     public override string ToString()
     {

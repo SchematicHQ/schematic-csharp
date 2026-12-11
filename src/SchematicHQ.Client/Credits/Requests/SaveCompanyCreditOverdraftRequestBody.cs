@@ -19,10 +19,16 @@ public record SaveCompanyCreditOverdraftRequestBody
     public required string CreditId { get; set; }
 
     /// <summary>
-    /// The most the company's balance may go below zero, in credits. Caps the plan's default and any limit the company sets itself; it never raises them.
+    /// The most the company's balance may go below zero, in credits. Caps the plan's default and any limit the company sets itself; it never raises them. Omit to leave the admin limit as it is.
     /// </summary>
     [JsonPropertyName("overdraft_limit")]
     public double? OverdraftLimit { get; set; }
+
+    /// <summary>
+    /// Whether the company is billed in arrears for this credit. False stops usage at a zero balance; charges already accrued still invoice. Turning it off needs the plan's credit grant to allow it; turning it back on is always allowed. Omit to leave it as it is.
+    /// </summary>
+    [JsonPropertyName("postpaid_enabled")]
+    public bool? PostpaidEnabled { get; set; }
 
     /// <inheritdoc />
     public override string ToString()

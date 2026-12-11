@@ -32,6 +32,12 @@ public record BillingCreditGrantResponseData : IJsonOnDeserialized
     [JsonPropertyName("credit_bundle_id")]
     public string? CreditBundleId { get; set; }
 
+    /// <summary>
+    /// Name of the catalog bundle this grant was issued from.
+    /// </summary>
+    [JsonPropertyName("credit_bundle_name")]
+    public string? CreditBundleName { get; set; }
+
     [JsonPropertyName("credit_icon")]
     public string? CreditIcon { get; set; }
 
@@ -110,6 +116,9 @@ public record BillingCreditGrantResponseData : IJsonOnDeserialized
     [JsonPropertyName("source_grant_id")]
     public string? SourceGrantId { get; set; }
 
+    /// <summary>
+    /// Deprecated; compose the label from grant_reason, plan_name, license_name, credit_bundle_name and price.
+    /// </summary>
     [JsonPropertyName("source_label")]
     public required string SourceLabel { get; set; }
 

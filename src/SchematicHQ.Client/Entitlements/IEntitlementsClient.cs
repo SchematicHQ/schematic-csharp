@@ -57,6 +57,18 @@ public partial interface IEntitlementsClient
         CancellationToken cancellationToken = default
     );
 
+    WithRawResponseTask<ListFeatureUsageByChildrenResponse> ListFeatureUsageByChildrenAsync(
+        ListFeatureUsageByChildrenRequest request,
+        RequestOptions? options = null,
+        CancellationToken cancellationToken = default
+    );
+
+    WithRawResponseTask<CountFeatureUsageByChildrenResponse> CountFeatureUsageByChildrenAsync(
+        CountFeatureUsageByChildrenRequest request,
+        RequestOptions? options = null,
+        CancellationToken cancellationToken = default
+    );
+
     WithRawResponseTask<ListFeatureUsageHistoryResponse> ListFeatureUsageHistoryAsync(
         ListFeatureUsageHistoryRequest request,
         RequestOptions? options = null,

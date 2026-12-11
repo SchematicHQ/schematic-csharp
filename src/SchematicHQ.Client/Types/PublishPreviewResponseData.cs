@@ -48,6 +48,12 @@ public record PublishPreviewResponseData : IJsonOnDeserialized
     public required long DefaultDaysUntilDue { get; set; }
 
     /// <summary>
+    /// For a next term (term next_term) whose version doesn't renew, the end the term takes by default: as long as the current term, or a year, from the next term's start, moved back to a renewal. Null otherwise.
+    /// </summary>
+    [JsonPropertyName("default_end_date")]
+    public DateTime? DefaultEndDate { get; set; }
+
+    /// <summary>
     /// Whether the amendment invoice is emailed when the publish request leaves send_invoice out.
     /// </summary>
     [JsonPropertyName("default_send_invoice")]

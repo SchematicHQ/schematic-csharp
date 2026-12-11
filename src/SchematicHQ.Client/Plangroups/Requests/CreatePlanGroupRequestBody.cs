@@ -132,6 +132,9 @@ public record CreatePlanGroupRequestBody
     [JsonPropertyName("trial_payment_method_required")]
     public bool? TrialPaymentMethodRequired { get; set; }
 
+    [JsonPropertyName("upgrade_activation")]
+    public UpgradeActivation? UpgradeActivation { get; set; }
+
     /// <inheritdoc />
     public override string ToString()
     {

@@ -11,6 +11,9 @@ public record ZuoraConnectionHealth : IJsonOnDeserialized
     private readonly IDictionary<string, JsonElement> _extensionData =
         new Dictionary<string, JsonElement>();
 
+    [JsonPropertyName("callouts")]
+    public required ZuoraCalloutHealth Callouts { get; set; }
+
     [JsonPropertyName("checked_at")]
     public required DateTime CheckedAt { get; set; }
 

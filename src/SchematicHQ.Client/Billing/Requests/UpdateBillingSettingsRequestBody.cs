@@ -6,6 +6,12 @@ namespace SchematicHQ.Client;
 [Serializable]
 public record UpdateBillingSettingsRequestBody
 {
+    /// <summary>
+    /// Who the invoices Schematic issues come from, printed on each one. They replace the details held, and a field left blank clears it. Left out, they stay as they are. An issued invoice keeps the details it was issued with.
+    /// </summary>
+    [JsonPropertyName("business_details")]
+    public BusinessDetailsRequestBody? BusinessDetails { get; set; }
+
     [JsonPropertyName("default_collector")]
     public Collector? DefaultCollector { get; set; }
 
@@ -20,6 +26,12 @@ public record UpdateBillingSettingsRequestBody
     /// </summary>
     [JsonPropertyName("invoice_reply_to_email")]
     public string? InvoiceReplyToEmail { get; set; }
+
+    /// <summary>
+    /// Free text printed under the total of each invoice Schematic issues, such as bank details. Send null to clear it.
+    /// </summary>
+    [JsonPropertyName("payment_instructions")]
+    public string? PaymentInstructions { get; set; }
 
     /// <summary>
     /// Whether Schematic can bill new plans in this environment. Turning it off stops new Schematic-billed plans. Companies Schematic already bills stay on Schematic.

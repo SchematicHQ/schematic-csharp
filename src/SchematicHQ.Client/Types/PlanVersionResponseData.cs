@@ -11,6 +11,12 @@ public record PlanVersionResponseData : IJsonOnDeserialized
     private readonly IDictionary<string, JsonElement> _extensionData =
         new Dictionary<string, JsonElement>();
 
+    /// <summary>
+    /// The version a draft was forked from. A draft forked from a scheduled version edits a custom plan's next term.
+    /// </summary>
+    [JsonPropertyName("base_version_id")]
+    public string? BaseVersionId { get; set; }
+
     [JsonPropertyName("created_at")]
     public required DateTime CreatedAt { get; set; }
 
@@ -43,6 +49,12 @@ public record PlanVersionResponseData : IJsonOnDeserialized
 
     [JsonPropertyName("renewal_policy")]
     public required RenewalPolicy RenewalPolicy { get; set; }
+
+    /// <summary>
+    /// When a scheduled version is published. Null for any other status.
+    /// </summary>
+    [JsonPropertyName("starts_at")]
+    public DateTime? StartsAt { get; set; }
 
     [JsonPropertyName("status")]
     public required PlanVersionStatus Status { get; set; }

@@ -23,6 +23,12 @@ public record PlanDetailResponseData : IJsonOnDeserialized
     [JsonPropertyName("billing_product")]
     public BillingProductDetailResponseData? BillingProduct { get; set; }
 
+    /// <summary>
+    /// Who bills the plan in this environment: the provider chosen for it here, or else the provider of its prices. Null when the plan has neither in this environment, so its first prices go to the environment's default provider.
+    /// </summary>
+    [JsonPropertyName("billing_provider")]
+    public BillingProviderType? BillingProvider { get; set; }
+
     [JsonPropertyName("billing_strategy")]
     public required BillingStrategy BillingStrategy { get; set; }
 

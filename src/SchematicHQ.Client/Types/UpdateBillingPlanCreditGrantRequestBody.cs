@@ -129,6 +129,12 @@ public record UpdateBillingPlanCreditGrantRequestBody : IJsonOnDeserialized
     public string? PostpaidRatePerUnitDecimal { get; set; }
 
     /// <summary>
+    /// Whether companies on this plan may turn billing in arrears off for this credit, which stops their usage at a zero balance. An admin can also turn it off or back on for one company, and the company can change it again.
+    /// </summary>
+    [JsonPropertyName("postpaid_user_controlled")]
+    public bool? PostpaidUserControlled { get; set; }
+
+    /// <summary>
     /// Tier table pricing the credits on this grant, cheapest bound first, the last tier unbounded. Sending it moves the grant off one rate per credit. Requires tier_mode.
     /// </summary>
     [JsonPropertyName("price_tiers")]

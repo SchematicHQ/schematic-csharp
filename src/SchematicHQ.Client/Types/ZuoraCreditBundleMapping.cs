@@ -41,6 +41,12 @@ public record ZuoraCreditBundleMapping : IJsonOnDeserialized
     [JsonPropertyName("rate_plan_id")]
     public required string RatePlanId { get; set; }
 
+    /// <summary>
+    /// Name of the rate plan in the Zuora catalog mirrored by Refresh Data
+    /// </summary>
+    [JsonPropertyName("rate_plan_name")]
+    public string? RatePlanName { get; set; }
+
     [JsonPropertyName("updated_at")]
     public required DateTime UpdatedAt { get; set; }
 

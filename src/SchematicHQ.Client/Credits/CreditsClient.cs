@@ -7152,12 +7152,7 @@ public partial class CreditsClient : ICreditsClient
 
     /// <example><code>
     /// await client.Credits.SaveCompanyCreditOverdraftAsync(
-    ///     new SaveCompanyCreditOverdraftRequestBody
-    ///     {
-    ///         CompanyId = "company_id",
-    ///         CreditId = "credit_id",
-    ///         OverdraftLimit = null,
-    ///     }
+    ///     new SaveCompanyCreditOverdraftRequestBody { CompanyId = "company_id", CreditId = "credit_id" }
     /// );
     /// </code></example>
     public WithRawResponseTask<SaveCompanyCreditOverdraftResponse> SaveCompanyCreditOverdraftAsync(

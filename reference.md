@@ -4107,12 +4107,7 @@ await client.Credits.ListCompanyCreditOverdraftsAsync(
 
 ```csharp
 await client.Credits.SaveCompanyCreditOverdraftAsync(
-    new SaveCompanyCreditOverdraftRequestBody
-    {
-        CompanyId = "company_id",
-        CreditId = "credit_id",
-        OverdraftLimit = null,
-    }
+    new SaveCompanyCreditOverdraftRequestBody { CompanyId = "company_id", CreditId = "credit_id" }
 );
 ```
 </dd>
@@ -9519,6 +9514,104 @@ await client.Entitlements.ListFeatureUsageAsync(
 </dl>
 </details>
 
+<details><summary><code>client.Entitlements.<a href="/src/SchematicHQ.Client/Entitlements/EntitlementsClient.cs">ListFeatureUsageByChildrenAsync</a>(ListFeatureUsageByChildrenRequest { ... }) -> WithRawResponseTask&lt;ListFeatureUsageByChildrenResponse&gt;</code></summary>
+<dl>
+<dd>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```csharp
+await client.Entitlements.ListFeatureUsageByChildrenAsync(
+    new ListFeatureUsageByChildrenRequest
+    {
+        FeatureIds = new List<string>() { "feature_ids" },
+        ParentId = "parent_id",
+        Q = "q",
+        Limit = 1000000,
+        Offset = 1000000,
+    }
+);
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**request:** `ListFeatureUsageByChildrenRequest` 
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.Entitlements.<a href="/src/SchematicHQ.Client/Entitlements/EntitlementsClient.cs">CountFeatureUsageByChildrenAsync</a>(CountFeatureUsageByChildrenRequest { ... }) -> WithRawResponseTask&lt;CountFeatureUsageByChildrenResponse&gt;</code></summary>
+<dl>
+<dd>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```csharp
+await client.Entitlements.CountFeatureUsageByChildrenAsync(
+    new CountFeatureUsageByChildrenRequest
+    {
+        FeatureIds = new List<string>() { "feature_ids" },
+        ParentId = "parent_id",
+        Q = "q",
+        Limit = 1000000,
+        Offset = 1000000,
+    }
+);
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**request:** `CountFeatureUsageByChildrenRequest` 
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
 <details><summary><code>client.Entitlements.<a href="/src/SchematicHQ.Client/Entitlements/EntitlementsClient.cs">ListFeatureUsageHistoryAsync</a>(ListFeatureUsageHistoryRequest { ... }) -> WithRawResponseTask&lt;ListFeatureUsageHistoryResponse&gt;</code></summary>
 <dl>
 <dd>
@@ -10536,6 +10629,57 @@ await client.Plans.ListCustomPlanBillingsAsync(
 <dd>
 
 **request:** `ListCustomPlanBillingsRequest` 
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.Plans.<a href="/src/SchematicHQ.Client/Plans/PlansClient.cs">CancelScheduledCustomPlanBillingAsync</a>(customPlanBillingId, Dictionary&lt;string, object?&gt; { ... }) -> WithRawResponseTask&lt;CancelScheduledCustomPlanBillingResponse&gt;</code></summary>
+<dl>
+<dd>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```csharp
+await client.Plans.CancelScheduledCustomPlanBillingAsync(
+    "custom_plan_billing_id",
+    new Dictionary<string, object?>() { { "key", "value" } }
+);
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**customPlanBillingId:** `string` — custom_plan_billing_id
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**request:** `Dictionary<string, object?>` 
     
 </dd>
 </dl>
@@ -15682,6 +15826,46 @@ await client.Planmigrations.CompleteMigrationNowAsync(
 </dl>
 </details>
 
+<details><summary><code>client.Planmigrations.<a href="/src/SchematicHQ.Client/Planmigrations/PlanmigrationsClient.cs">ReopenNextTermAsync</a>(planVersionMigrationId) -> WithRawResponseTask&lt;ReopenNextTermResponse&gt;</code></summary>
+<dl>
+<dd>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```csharp
+await client.Planmigrations.ReopenNextTermAsync("plan_version_migration_id");
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**planVersionMigrationId:** `string` — plan_version_migration_id
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
 <details><summary><code>client.Planmigrations.<a href="/src/SchematicHQ.Client/Planmigrations/PlanmigrationsClient.cs">RetryMigrationAsync</a>(planVersionMigrationId, RetryMigrationRequestBody { ... }) -> WithRawResponseTask&lt;RetryMigrationResponse&gt;</code></summary>
 <dl>
 <dd>
@@ -15728,6 +15912,46 @@ await client.Planmigrations.RetryMigrationAsync(
 <dd>
 
 **request:** `RetryMigrationRequestBody` 
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.Planmigrations.<a href="/src/SchematicHQ.Client/Planmigrations/PlanmigrationsClient.cs">RetryNextTermAsync</a>(planVersionMigrationId) -> WithRawResponseTask&lt;RetryNextTermResponse&gt;</code></summary>
+<dl>
+<dd>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```csharp
+await client.Planmigrations.RetryNextTermAsync("plan_version_migration_id");
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**planVersionMigrationId:** `string` — plan_version_migration_id
     
 </dd>
 </dl>

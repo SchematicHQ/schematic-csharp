@@ -47,6 +47,12 @@ public record CheckoutSubscription : IJsonOnDeserialized
     [JsonPropertyName("expired_at")]
     public DateTime? ExpiredAt { get; set; }
 
+    /// <summary>
+    /// Set while the billing provider holds the change until its payment succeeds. The hold lapses at this time, and nothing has changed yet.
+    /// </summary>
+    [JsonPropertyName("held_until")]
+    public DateTime? HeldUntil { get; set; }
+
     [JsonPropertyName("id")]
     public required string Id { get; set; }
 
@@ -70,6 +76,9 @@ public record CheckoutSubscription : IJsonOnDeserialized
 
     [JsonPropertyName("paused_at")]
     public DateTime? PausedAt { get; set; }
+
+    [JsonPropertyName("payment_failure")]
+    public PaymentFailureResponseData? PaymentFailure { get; set; }
 
     [JsonPropertyName("period_end")]
     public required long PeriodEnd { get; set; }

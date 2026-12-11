@@ -134,6 +134,8 @@ public readonly record struct CheckoutProblemCode : IStringEnum
         Values.PayInAdvanceRequired
     );
 
+    public static readonly CheckoutProblemCode PaymentDeclined = new(Values.PaymentDeclined);
+
     public static readonly CheckoutProblemCode PaymentMethodRequired = new(
         Values.PaymentMethodRequired
     );
@@ -356,6 +358,8 @@ public readonly record struct CheckoutProblemCode : IStringEnum
         public const string PayInAdvancePriceInvalid = "pay_in_advance_price_invalid";
 
         public const string PayInAdvanceRequired = "pay_in_advance_required";
+
+        public const string PaymentDeclined = "payment_declined";
 
         public const string PaymentMethodRequired = "payment_method_required";
 

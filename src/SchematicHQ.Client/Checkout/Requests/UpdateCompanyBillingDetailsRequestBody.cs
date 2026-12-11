@@ -12,6 +12,12 @@ public record UpdateCompanyBillingDetailsRequestBody
     [JsonPropertyName("email")]
     public string? Email { get; set; }
 
+    /// <summary>
+    /// The legal entity a Schematic invoice is addressed to, in place of the company name. A blank one clears it. Stripe does not receive it.
+    /// </summary>
+    [JsonPropertyName("legal_name")]
+    public string? LegalName { get; set; }
+
     [JsonPropertyName("phone")]
     public string? Phone { get; set; }
 

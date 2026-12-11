@@ -53,6 +53,12 @@ public record CompanyDetailResponseData : IJsonOnDeserialized
     public IEnumerable<CustomPlanBillingResponseData> CustomPlanBillings { get; set; } =
         new List<CustomPlanBillingResponseData>();
 
+    /// <summary>
+    /// Entitlement rules from the company's custom plan, evaluated alongside the company's rules. Empty while an unpaid invoice has revoked the company's access.
+    /// </summary>
+    [JsonPropertyName("custom_plan_rules")]
+    public IEnumerable<Rule> CustomPlanRules { get; set; } = new List<Rule>();
+
     [JsonPropertyName("default_payment_method")]
     public PaymentMethodResponseData? DefaultPaymentMethod { get; set; }
 
@@ -70,6 +76,12 @@ public record CompanyDetailResponseData : IJsonOnDeserialized
     [JsonPropertyName("id")]
     public required string Id { get; set; }
 
+    /// <summary>
+    /// Rules this company inherits from its parent company, evaluated alongside the company's own rules. Empty when it has no parent.
+    /// </summary>
+    [JsonPropertyName("inherited_rules")]
+    public IEnumerable<Rule> InheritedRules { get; set; } = new List<Rule>();
+
     [JsonPropertyName("keys")]
     public IEnumerable<EntityKeyDetailResponseData> Keys { get; set; } =
         new List<EntityKeyDetailResponseData>();
@@ -86,6 +98,12 @@ public record CompanyDetailResponseData : IJsonOnDeserialized
 
     [JsonPropertyName("name")]
     public required string Name { get; set; }
+
+    /// <summary>
+    /// A custom plan's next term that couldn't be set up in Stripe: still unattached within a day of its start, or past its start without it. Null otherwise.
+    /// </summary>
+    [JsonPropertyName("next_term_failure")]
+    public NextTermFailureResponseData? NextTermFailure { get; set; }
 
     /// <summary>
     /// The company this company belongs to. Null when it has no parent.

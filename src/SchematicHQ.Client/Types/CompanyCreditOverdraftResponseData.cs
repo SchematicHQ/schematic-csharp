@@ -24,6 +24,12 @@ public record CompanyCreditOverdraftResponseData : IJsonOnDeserialized
     public required bool CanChangeLimit { get; set; }
 
     /// <summary>
+    /// Whether the company's plan lets it turn billing in arrears off for this credit. Turning it back on is always allowed while postpaid_enabled is false.
+    /// </summary>
+    [JsonPropertyName("can_disable_postpaid")]
+    public required bool CanDisablePostpaid { get; set; }
+
+    /// <summary>
     /// The limit the company set itself, in credits; null when it has not set one. Ignored while the plan doesn't let it choose, and capped by max_limit.
     /// </summary>
     [JsonPropertyName("company_limit")]
@@ -45,7 +51,7 @@ public record CompanyCreditOverdraftResponseData : IJsonOnDeserialized
     public required double Debt { get; set; }
 
     /// <summary>
-    /// Who set overdraft_limit: the plan's default, the company, or an admin's cap.
+    /// Who set overdraft_limit: the plan's default, the company, an admin's cap, or the company's contract when its remaining overdraft room is tighter.
     /// </summary>
     [JsonPropertyName("limit_source")]
     public required CreditOverdraftLimitSource LimitSource { get; set; }
@@ -57,10 +63,16 @@ public record CompanyCreditOverdraftResponseData : IJsonOnDeserialized
     public double? MaxLimit { get; set; }
 
     /// <summary>
-    /// How far the balance may go below zero, in credits; null for no limit.
+    /// How far the balance may go below zero, in credits, as draws are held to it: the lower of the credit's own limit and its debt plus the room left under the contract's overdraft limit; null for no limit. 0 while postpaid_enabled is false.
     /// </summary>
     [JsonPropertyName("overdraft_limit")]
     public double? OverdraftLimit { get; set; }
+
+    /// <summary>
+    /// The overdraft limit that applies while postpaid_enabled is true, in credits; null for no limit. Equal to overdraft_limit while it is on, and the limit that applies again once it is turned back on.
+    /// </summary>
+    [JsonPropertyName("overdraft_limit_when_on")]
+    public double? OverdraftLimitWhenOn { get; set; }
 
     /// <summary>
     /// The plan's overdraft limit for a company that has not set its own, in credits; null for no limit.
@@ -73,6 +85,12 @@ public record CompanyCreditOverdraftResponseData : IJsonOnDeserialized
     /// </summary>
     [JsonPropertyName("plan_max_limit")]
     public double? PlanMaxLimit { get; set; }
+
+    /// <summary>
+    /// Whether usage may continue past a zero balance, billed in arrears. False when the company or an admin turned it off; charges accrued before that still invoice.
+    /// </summary>
+    [JsonPropertyName("postpaid_enabled")]
+    public required bool PostpaidEnabled { get; set; }
 
     /// <summary>
     /// Amount charged per credit consumed past zero, in the currency's minor unit.

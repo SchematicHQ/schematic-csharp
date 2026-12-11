@@ -11,6 +11,12 @@ public record BillingSettingsResponseData : IJsonOnDeserialized
     private readonly IDictionary<string, JsonElement> _extensionData =
         new Dictionary<string, JsonElement>();
 
+    /// <summary>
+    /// Who the invoices Schematic issues come from. Null until set.
+    /// </summary>
+    [JsonPropertyName("business_details")]
+    public BusinessDetailsResponseData? BusinessDetails { get; set; }
+
     [JsonPropertyName("default_collector")]
     public required Collector DefaultCollector { get; set; }
 
@@ -22,6 +28,12 @@ public record BillingSettingsResponseData : IJsonOnDeserialized
     /// </summary>
     [JsonPropertyName("invoice_reply_to_email")]
     public string? InvoiceReplyToEmail { get; set; }
+
+    /// <summary>
+    /// Printed under the total of each invoice Schematic issues. Null until set.
+    /// </summary>
+    [JsonPropertyName("payment_instructions")]
+    public string? PaymentInstructions { get; set; }
 
     /// <summary>
     /// Whether Schematic can bill new plans in this environment.

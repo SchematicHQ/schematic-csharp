@@ -8,7 +8,7 @@ namespace SchematicHQ.Client;
 [Serializable]
 public readonly record struct RulesEngineSchemaVersion : IStringEnum
 {
-    public static readonly RulesEngineSchemaVersion Vf4A06160 = new(Values.Vf4A06160);
+    public static readonly RulesEngineSchemaVersion V12Fe7A48 = new(Values.V12Fe7A48);
 
     public static readonly RulesEngineSchemaVersion PlaceholderForFernCompatibility = new(
         Values.PlaceholderForFernCompatibility
@@ -110,7 +110,7 @@ public readonly record struct RulesEngineSchemaVersion : IStringEnum
     [Serializable]
     public static class Values
     {
-        public const string Vf4A06160 = "vf4a06160";
+        public const string V12Fe7A48 = "v12fe7a48";
 
         public const string PlaceholderForFernCompatibility = "placeholder-for-fern-compatibility";
     }

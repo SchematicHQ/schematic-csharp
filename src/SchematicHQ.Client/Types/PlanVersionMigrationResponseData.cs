@@ -68,6 +68,12 @@ public record PlanVersionMigrationResponseData : IJsonOnDeserialized
     [JsonPropertyName("strategy")]
     public required PlanVersionMigrationStrategy Strategy { get; set; }
 
+    /// <summary>
+    /// next_term when the migration starts a custom plan's next term as a new version, current_term otherwise.
+    /// </summary>
+    [JsonPropertyName("term")]
+    public required PlanVersionTerm Term { get; set; }
+
     [JsonPropertyName("total_companies")]
     public required long TotalCompanies { get; set; }
 

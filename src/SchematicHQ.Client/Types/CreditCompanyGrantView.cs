@@ -32,6 +32,9 @@ public record CreditCompanyGrantView : IJsonOnDeserialized
     [JsonPropertyName("created_at")]
     public required DateTime CreatedAt { get; set; }
 
+    [JsonPropertyName("credit_bundle_name")]
+    public string? CreditBundleName { get; set; }
+
     [JsonPropertyName("credit_description")]
     public required string CreditDescription { get; set; }
 

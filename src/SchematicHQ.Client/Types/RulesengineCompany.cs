@@ -46,6 +46,9 @@ public record RulesengineCompany : IJsonOnDeserialized
     public IEnumerable<RulesengineCompanyMetric> Metrics { get; set; } =
         new List<RulesengineCompanyMetric>();
 
+    [JsonPropertyName("parent_id")]
+    public string? ParentId { get; set; }
+
     [JsonPropertyName("plan_ids")]
     public IEnumerable<string> PlanIds { get; set; } = new List<string>();
 

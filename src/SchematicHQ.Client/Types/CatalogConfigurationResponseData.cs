@@ -15,6 +15,12 @@ public record CatalogConfigurationResponseData : IJsonOnDeserialized
     public IEnumerable<PlanGroupPlanDetailResponseData> AddOns { get; set; } =
         new List<PlanGroupPlanDetailResponseData>();
 
+    /// <summary>
+    /// Who bills this catalog's plans in this environment. Null when the catalog offers plans from every provider.
+    /// </summary>
+    [JsonPropertyName("billing_provider")]
+    public BillingProviderType? BillingProvider { get; set; }
+
     [JsonPropertyName("custom_credit_amounts")]
     public IEnumerable<CatalogConfigCustomCreditAmountResponseData> CustomCreditAmounts { get; set; } =
         new List<CatalogConfigCustomCreditAmountResponseData>();

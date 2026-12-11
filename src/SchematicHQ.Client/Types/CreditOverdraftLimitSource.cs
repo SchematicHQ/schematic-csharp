@@ -12,6 +12,8 @@ public readonly record struct CreditOverdraftLimitSource : IStringEnum
 
     public static readonly CreditOverdraftLimitSource Company = new(Values.Company);
 
+    public static readonly CreditOverdraftLimitSource Contract = new(Values.Contract);
+
     public static readonly CreditOverdraftLimitSource Plan = new(Values.Plan);
 
     public CreditOverdraftLimitSource(string value)
@@ -113,6 +115,8 @@ public readonly record struct CreditOverdraftLimitSource : IStringEnum
         public const string Admin = "admin";
 
         public const string Company = "company";
+
+        public const string Contract = "contract";
 
         public const string Plan = "plan";
     }
