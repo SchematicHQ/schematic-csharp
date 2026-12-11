@@ -1015,5 +1015,54 @@ namespace SchematicHQ.Client.Test.Datastream
             Assert.That(ents[0].CreditRemaining, Is.EqualTo(33.0));
             Assert.That(ents[1].Usage, Is.EqualTo(99));
         }
+
+        [Test]
+        public void PartialCompany_SetsAndClearsParentId()
+        {
+            var existing = BaseCompany();
+
+            var merged = Merge.PartialCompany(existing, @"{""parent_id"": ""comp_parent""}");
+            var cleared = Merge.PartialCompany(merged, @"{""parent_id"": null}");
+
+            Assert.That(merged.GetParentId(), Is.EqualTo("comp_parent"));
+            Assert.That(existing.GetParentId(), Is.Null);
+            Assert.That(cleared.GetParentId(), Is.Null);
+            Assert.That(merged.GetParentId(), Is.EqualTo("comp_parent"));
+        }
+
+        [Test]
+        public void PartialCompany_ChangesParentId()
+        {
+            var existing = BaseCompany();
+            existing.SetParentId("comp_parent");
+
+            var merged = Merge.PartialCompany(existing, @"{""parent_id"": ""comp_parent_2""}");
+
+            Assert.That(merged.GetParentId(), Is.EqualTo("comp_parent_2"));
+            Assert.That(existing.GetParentId(), Is.EqualTo("comp_parent"));
+        }
+
+        [Test]
+        public void PartialCompany_WithoutParentIdKeepsIt()
+        {
+            var existing = BaseCompany();
+            existing.SetParentId("comp_parent");
+
+            var merged = Merge.PartialCompany(existing, @"{""credit_balances"": {""credit-1"": 5.0}}");
+
+            Assert.That(merged.GetParentId(), Is.EqualTo("comp_parent"));
+        }
+
+        [Test]
+        public void DeepCopyCompany_CopiesParentId()
+        {
+            var orig = BaseCompany();
+            orig.SetParentId("comp_parent");
+
+            var copy = Merge.DeepCopyCompany(orig);
+            copy.SetParentId("comp_other");
+
+            Assert.That(orig.GetParentId(), Is.EqualTo("comp_parent"));
+        }
     }
 }

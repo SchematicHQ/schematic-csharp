@@ -326,7 +326,8 @@ namespace SchematicHQ.Client.Datastream
           _logger.LogWarning("Replicator mode: Some required resources missing from cache for flag '{FlagKey}', evaluating with available data", flagKey);
         }
 
-        return await _client.CheckFlag(cachedCompany, cachedUser, cachedFlag!, preflight);
+        var replicatedParent = await ResolveParent(cachedCompany, cancellationToken);
+        return await _client.CheckFlag(cachedCompany, cachedUser, cachedFlag!, preflight, replicatedParent);
       }
       else
       {
@@ -334,7 +335,8 @@ namespace SchematicHQ.Client.Datastream
         if (allRequiredResourcesInCache)
         {
           // All required resources in cache - evaluate flag
-          return await _client.CheckFlag(cachedCompany, cachedUser, cachedFlag!, preflight);
+          var parent = await ResolveParent(cachedCompany, cancellationToken);
+          return await _client.CheckFlag(cachedCompany, cachedUser, cachedFlag!, preflight, parent);
         }
 
         // Before this connection's snapshot lands, a missing flag may simply
@@ -377,7 +379,8 @@ namespace SchematicHQ.Client.Datastream
             user = await _client.GetUserAsync(request.User, cancellationToken);
           }
 
-          return await _client.CheckFlag(company, user, cachedFlag, preflight);
+          var parent = await ResolveParent(company, cancellationToken);
+          return await _client.CheckFlag(company, user, cachedFlag, preflight, parent);
         }
         catch (Exception ex)
         {
@@ -395,18 +398,57 @@ namespace SchematicHQ.Client.Datastream
     internal ValueTask<RulesengineFlag?> GetCachedFlag(string flagKey) => _client.GetFlag(flagKey);
 
     /// <summary>
-    /// The cached company, without asking the stream for one that is missing.
+    /// The cached company, without asking the stream for one that is missing. A child
+    /// comes back with its parent's credits pooled in only when the parent is cached
+    /// too and the engine can pool; otherwise with its own figures.
     /// </summary>
-    internal ValueTask<RulesengineCompany?> GetCachedCompany(Dictionary<string, string> keys) =>
+    internal async ValueTask<RulesengineCompany?> GetCachedCompany(Dictionary<string, string> keys)
+    {
+      var company = await _client.GetCompanyFromCache(keys);
+      var parentId = company?.GetParentId();
+      if (company == null || parentId == null || !_client.CanPoolParent)
+      {
+        return company;
+      }
+
+      var parent = await _client.GetCompanyFromCache(DatastreamClient.CompanyIdKeys(parentId));
+      return parent == null ? company : _client.MergeParent(company, parent);
+    }
+
+    /// <summary>
+    /// The cached company with its own credit figures, never pooled with its parent.
+    /// </summary>
+    internal ValueTask<RulesengineCompany?> GetCachedCompanyWithoutParent(Dictionary<string, string> keys) =>
      _client.GetCompanyFromCache(keys);
 
     /// <summary>
     /// Resolves a company the way a plain datastream flag check does:
     /// cache-first, then a live fetch over the websocket that waits for the
-    /// entity to stream back. Returns null when it cannot be resolved, which
-    /// the lease paths treat as a reason to fall back rather than to deny.
+    /// entity to stream back. A child comes back with its parent's credits
+    /// pooled in, and this throws when the parent cannot be had. Returns null
+    /// when the company cannot be resolved, which the lease paths treat as a
+    /// reason to fall back rather than to deny.
     /// </summary>
     internal async Task<RulesengineCompany?> ResolveCompany(Dictionary<string, string> keys, CancellationToken cancellationToken = default)
+    {
+      var company = await ResolveCompanyWithoutParent(keys, cancellationToken);
+      var parent = await ResolveParent(company, cancellationToken);
+      if (company == null || parent == null)
+      {
+        return company;
+      }
+      if (!_client.CanPoolParent)
+      {
+        throw new InvalidOperationException($"WASM rules engine cannot pool parent company '{parent.Id}'");
+      }
+      return _client.MergeParent(company, parent);
+    }
+
+    /// <summary>
+    /// Resolves a company the way <see cref="ResolveCompany"/> does but with its
+    /// own credit figures, so it never waits on or fails with the company's parent.
+    /// </summary>
+    internal async Task<RulesengineCompany?> ResolveCompanyWithoutParent(Dictionary<string, string> keys, CancellationToken cancellationToken = default)
     {
       var cached = await _client.GetCompanyFromCache(keys);
       if (cached != null || !_connectionTracker.IsConnected)
@@ -414,6 +456,51 @@ namespace SchematicHQ.Client.Datastream
         return cached;
       }
       return await _client.GetCompanyAsync(keys, cancellationToken);
+    }
+
+    /// <summary>
+    /// The parent a child company names, cache first, then over the websocket.
+    /// Null for a company with no parent. The replicator fills the cache, so in
+    /// replicator mode an uncached parent is null and the child evaluates with its
+    /// own figures. Otherwise a parent that cannot be had throws, so the caller
+    /// falls back to the API, which serves the pooled view.
+    /// </summary>
+    private async Task<RulesengineCompany?> ResolveParent(RulesengineCompany? company, CancellationToken cancellationToken)
+    {
+      var parentId = company?.GetParentId();
+      if (parentId == null)
+      {
+        return null;
+      }
+
+      var keys = DatastreamClient.CompanyIdKeys(parentId);
+      var parent = await _client.GetCompanyFromCache(keys);
+      if (parent == null)
+      {
+        if (_replicatorMode)
+        {
+          _logger.LogDebug("Parent company '{ParentId}' is not cached; evaluating company '{CompanyId}' with its own credits", parentId, company!.Id);
+          return null;
+        }
+        if (!_connectionTracker.IsConnected)
+        {
+          throw new InvalidOperationException($"Parent company '{parentId}' is not cached and datastream is not connected");
+        }
+        try
+        {
+          parent = await _client.GetCompanyAsync(keys, cancellationToken);
+        }
+        catch (Exception ex)
+        {
+          throw new InvalidOperationException($"Failed to get parent company '{parentId}'", ex);
+        }
+      }
+
+      if (parent == null || parent.Id != parentId)
+      {
+        throw new InvalidOperationException($"Parent company '{parentId}' not found");
+      }
+      return parent;
     }
 
     /// <summary>
