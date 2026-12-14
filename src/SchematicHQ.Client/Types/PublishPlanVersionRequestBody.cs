@@ -39,7 +39,7 @@ public record PublishPlanVersionRequestBody : IJsonOnDeserialized
     public string? BillingEntityId { get; set; }
 
     /// <summary>
-    /// The date the contract term starts. A past date backdates the subscription so the first invoice covers the term from this date to the renewal date, and requires billing_cycle_anchor. A future date, at most a year away, holds the publish: the company stays on its current plan, and the subscription starts on that date, renews one billing period later and sends its first invoice then. A future date takes no billing_cycle_anchor, prorate_first_period, trial or charge_automatically, and needs a company with no subscription. Only honored on a first publish that starts a subscription.
+    /// The date the contract term starts. A past date backdates the subscription so the first invoice covers the term from this date to the renewal date, and requires billing_cycle_anchor. A future date, at most a year away, holds the publish: the company stays on its current plan, and the subscription starts on that date, renews one billing period later and sends its first invoice then. A future date takes no billing_cycle_anchor, prorate_first_period, trial or charge_automatically, and needs a company with no subscription. For a plan billed by Schematic a future date is moved to 00:00 UTC on its day and takes no discounts. Only honored on a first publish that starts a subscription.
     /// </summary>
     [JsonPropertyName("billing_start_date")]
     public DateTime? BillingStartDate { get; set; }

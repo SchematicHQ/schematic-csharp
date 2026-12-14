@@ -57,6 +57,12 @@ public record FeatureCompanyResponseData : IJsonOnDeserialized
     public double? CreditRemaining { get; set; }
 
     /// <summary>
+    /// For credit-based entitlements, when a plan or add-on grant next replenishes the credit. Null when no plan or add-on grant for the credit renews.
+    /// </summary>
+    [JsonPropertyName("credit_reset_at")]
+    public DateTime? CreditResetAt { get; set; }
+
+    /// <summary>
     /// Deprecated: Use credit_remaining instead.
     /// </summary>
     [JsonPropertyName("credit_total")]
@@ -129,13 +135,13 @@ public record FeatureCompanyResponseData : IJsonOnDeserialized
     public bool? IsUnlimited { get; set; }
 
     /// <summary>
-    /// The time at which the metric will reset.
+    /// The time at which the metric will reset. Not meaningful for credit-based entitlements, whose metric period is not tied to the credit grant; use credit_reset_at instead.
     /// </summary>
     [JsonPropertyName("metric_reset_at")]
     public DateTime? MetricResetAt { get; set; }
 
     /// <summary>
-    /// If the period is current_month, when the month resets.
+    /// If the period is current_month, when the month resets. Deprecated for credit-based entitlements, whose metric period is not tied to the credit grant; use credit_reset_at instead.
     /// </summary>
     [JsonPropertyName("month_reset")]
     public MetricPeriodMonthReset? MonthReset { get; set; }
@@ -156,7 +162,7 @@ public record FeatureCompanyResponseData : IJsonOnDeserialized
     public double? PercentUsed { get; set; }
 
     /// <summary>
-    /// The period over which usage is measured.
+    /// The period over which usage is measured. Deprecated for credit-based entitlements, whose metric period is not tied to the credit grant; use credit_reset_at instead.
     /// </summary>
     [JsonPropertyName("period")]
     public MetricPeriod? Period { get; set; }
