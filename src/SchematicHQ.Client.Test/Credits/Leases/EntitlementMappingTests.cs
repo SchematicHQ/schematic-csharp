@@ -91,6 +91,7 @@ public class EntitlementMappingTests
             CreditId = "cred_1",
             CreditRemaining = 40,
             CreditReserved = 20,
+            CreditResetAt = new DateTime(2025, 2, 1, 0, 0, 0, DateTimeKind.Utc),
             CreditSettled = 60,
             CreditTotal = 100,
             CreditUsed = 40,

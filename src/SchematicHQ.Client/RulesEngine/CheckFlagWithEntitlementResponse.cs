@@ -115,6 +115,7 @@ namespace SchematicHQ.Client.RulesEngine
                 CreditId = entitlement.CreditId,
                 CreditRemaining = entitlement.CreditRemaining,
                 CreditReserved = entitlement.CreditReserved,
+                CreditResetAt = entitlement.CreditResetAt,
                 CreditSettled = entitlement.CreditSettled,
                 CreditTotal = entitlement.CreditTotal,
                 CreditUsed = entitlement.CreditUsed,
