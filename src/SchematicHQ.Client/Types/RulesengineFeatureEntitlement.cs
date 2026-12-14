@@ -42,6 +42,12 @@ public record RulesengineFeatureEntitlement : IJsonOnDeserialized
     public double? CreditReserved { get; set; }
 
     /// <summary>
+    /// If the company has a credit-based entitlement for this feature, when a plan or add-on grant next replenishes the credit. Null when no plan or add-on grant for the credit renews
+    /// </summary>
+    [JsonPropertyName("credit_reset_at")]
+    public DateTime? CreditResetAt { get; set; }
+
+    /// <summary>
     /// If the company has a credit-based entitlement for this feature, the balance net of actual consumption, unaffected by open lease holds (credit_remaining plus credit_reserved). The number to display to end users
     /// </summary>
     [JsonPropertyName("credit_settled")]
@@ -84,19 +90,19 @@ public record RulesengineFeatureEntitlement : IJsonOnDeserialized
     public required string FeatureKey { get; set; }
 
     /// <summary>
-    /// For event-based feature entitlements, the period over which usage is tracked
+    /// For event-based feature entitlements, the period over which usage is tracked. Deprecated for credit-based entitlements, whose period is not tied to the credit grant; use credit_reset_at instead
     /// </summary>
     [JsonPropertyName("metric_period")]
     public RulesengineMetricPeriod? MetricPeriod { get; set; }
 
     /// <summary>
-    /// For event-based feature entitlements, when the usage period will reset
+    /// For event-based feature entitlements, when the usage period will reset. Not meaningful for credit-based entitlements, whose period is not tied to the credit grant; use credit_reset_at instead
     /// </summary>
     [JsonPropertyName("metric_reset_at")]
     public DateTime? MetricResetAt { get; set; }
 
     /// <summary>
-    /// For event-based feature entitlements that have a monthly period, whether that monthly reset is based on the calendar month or a billing cycle
+    /// For event-based feature entitlements that have a monthly period, whether that monthly reset is based on the calendar month or a billing cycle. Deprecated for credit-based entitlements, whose period is not tied to the credit grant; use credit_reset_at instead
     /// </summary>
     [JsonPropertyName("month_reset")]
     public RulesengineMetricPeriodMonthReset? MonthReset { get; set; }
@@ -114,7 +120,7 @@ public record RulesengineFeatureEntitlement : IJsonOnDeserialized
     public long? SoftLimit { get; set; }
 
     /// <summary>
-    /// If the company has a numeric entitlement for this feature, the current usage amount
+    /// If the company has a numeric entitlement for this feature, the current usage amount. Deprecated for credit-based entitlements, where it counts events over metric_period rather than credits; use credit_used instead
     /// </summary>
     [JsonPropertyName("usage")]
     public long? Usage { get; set; }

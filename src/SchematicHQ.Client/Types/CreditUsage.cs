@@ -23,6 +23,9 @@ public record CreditUsage : IJsonOnDeserialized
     [JsonPropertyName("credit_remaining")]
     public double? CreditRemaining { get; set; }
 
+    [JsonPropertyName("credit_reset_at")]
+    public DateTime? CreditResetAt { get; set; }
+
     [JsonPropertyName("credit_total")]
     public double? CreditTotal { get; set; }
 
