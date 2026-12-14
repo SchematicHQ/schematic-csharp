@@ -46,6 +46,7 @@ namespace SchematicHQ.Client.RulesEngine
         private Action<int, int>? _dealloc; // dealloc(ptr, len)
         private Func<int, int, int>? _checkFlag; // checkFlagCombined(ptr, len) -> resultLen
         private Action<long>? _setTime; // setCurrentTimeMillis(nowMillis) — optional
+        private Func<int, int, int>? _mergeParent; // mergeParentCombined(ptr, len) -> resultLen — optional
         private Func<int>? _getResultJson; // getResultJson() -> ptr
         private Func<int>? _getResultJsonLength; // getResultJsonLength() -> len
 
@@ -55,6 +56,8 @@ namespace SchematicHQ.Client.RulesEngine
         }
 
         public bool IsInitialized => _initialized;
+
+        public bool SupportsParent => _mergeParent != null;
 
         /// <summary>
         /// Loads and instantiates the WASM module. Idempotent and thread-safe.
@@ -128,6 +131,10 @@ namespace SchematicHQ.Client.RulesEngine
                 // is populated.
                 _setTime = _instance.GetAction<long>("setCurrentTimeMillis");
 
+                // Engines before v0.12.0 lack this export and ignore an envelope's
+                // "parent", so a child must not be evaluated on one of them.
+                _mergeParent = _instance.GetFunction<int, int, int>("mergeParentCombined");
+
                 _initialized = true;
                 _logger.LogDebug("WASM rules engine initialized");
             }
@@ -146,14 +153,42 @@ namespace SchematicHQ.Client.RulesEngine
             RulesengineCompany? company,
             RulesengineUser? user,
             RulesengineFlag flag,
-            PreflightRequestBody? preflight = null
+            PreflightRequestBody? preflight = null,
+            RulesengineCompany? parent = null
         )
         {
             if (!_initialized)
             {
                 throw new InvalidOperationException("WASM rules engine not initialized");
             }
+            if (parent != null && !SupportsParent)
+            {
+                throw new InvalidOperationException(
+                    "WASM rules engine does not export 'mergeParentCombined'; cannot evaluate a company with its parent"
+                );
+            }
 
+            var envelope = CheckEnvelope(company, user, flag, preflight, parent);
+            var resultJson = CallWasm(_checkFlag!, "checkFlagCombined", envelope.ToJsonString());
+
+            // WASM returns camelCase JSON; the generated type expects snake_case.
+            var camelNode =
+                JsonNode.Parse(resultJson)
+                ?? throw new InvalidOperationException("WASM returned empty result JSON");
+            var snakeJson = CamelToSnakeKeys(camelNode).ToJsonString();
+            var result = JsonUtils.Deserialize<RulesengineCheckFlagResult>(snakeJson);
+
+            return ToCheckFlagResult(result);
+        }
+
+        internal static JsonObject CheckEnvelope(
+            RulesengineCompany? company,
+            RulesengineUser? user,
+            RulesengineFlag flag,
+            PreflightRequestBody? preflight,
+            RulesengineCompany? parent
+        )
+        {
             var envelope = new JsonObject
             {
                 ["flag"] = Sanitize(JsonUtils.SerializeToNode(flag), null),
@@ -171,17 +206,38 @@ namespace SchematicHQ.Client.RulesEngine
             {
                 envelope["options"] = options;
             }
+            if (parent != null)
+            {
+                envelope["parent"] = Sanitize(JsonUtils.SerializeToNode(parent), "company");
+            }
+            return envelope;
+        }
 
-            var resultJson = CallWasm(envelope.ToJsonString());
+        /// <summary>
+        /// Pools a parent's credits into a copy of its child. The engine answers in
+        /// the wire shape the datastream sends, with parent_id cleared, so the result
+        /// can be evaluated again without pooling twice.
+        /// </summary>
+        public RulesengineCompany MergeParent(RulesengineCompany company, RulesengineCompany parent)
+        {
+            if (!_initialized)
+            {
+                throw new InvalidOperationException("WASM rules engine not initialized");
+            }
+            if (!SupportsParent)
+            {
+                throw new InvalidOperationException(
+                    "WASM rules engine does not export 'mergeParentCombined'"
+                );
+            }
 
-            // WASM returns camelCase JSON; the generated type expects snake_case.
-            var camelNode =
-                JsonNode.Parse(resultJson)
-                ?? throw new InvalidOperationException("WASM returned empty result JSON");
-            var snakeJson = CamelToSnakeKeys(camelNode).ToJsonString();
-            var result = JsonUtils.Deserialize<RulesengineCheckFlagResult>(snakeJson);
-
-            return ToCheckFlagResult(result);
+            var envelope = new JsonObject
+            {
+                ["company"] = Sanitize(JsonUtils.SerializeToNode(company), "company"),
+                ["parent"] = Sanitize(JsonUtils.SerializeToNode(parent), "company"),
+            };
+            var resultJson = CallWasm(_mergeParent!, "mergeParentCombined", envelope.ToJsonString());
+            return JsonUtils.Deserialize<RulesengineCompany>(resultJson);
         }
 
         /// <summary>
@@ -242,7 +298,7 @@ namespace SchematicHQ.Client.RulesEngine
         /// and returns the result JSON. Serialized under a lock because the WASM
         /// instance shares a single linear memory across calls.
         /// </summary>
-        private string CallWasm(string inputJson)
+        private string CallWasm(Func<int, int, int> export, string exportName, string inputJson)
         {
             var data = Encoding.UTF8.GetBytes(inputJson);
             var length = data.Length;
@@ -258,11 +314,11 @@ namespace SchematicHQ.Client.RulesEngine
                     // metric-period reset timestamps (SCHY-471). No-op on older wasm.
                     _setTime?.Invoke(DateTimeOffset.UtcNow.ToUnixTimeMilliseconds());
 
-                    var resultLen = _checkFlag!(ptr, length);
+                    var resultLen = export(ptr, length);
                     if (resultLen < 0)
                     {
                         throw new InvalidOperationException(
-                            $"WASM checkFlagCombined returned error code: {resultLen}"
+                            $"WASM {exportName} returned error code: {resultLen}"
                         );
                     }
 

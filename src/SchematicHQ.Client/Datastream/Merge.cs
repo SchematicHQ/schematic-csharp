@@ -87,6 +87,9 @@ namespace SchematicHQ.Client.Datastream
                         merged.Metrics = UpsertMetrics(merged.Metrics, incoming);
                         metricsUpdated = true;
                         break;
+                    case CompanyParent.Field:
+                        merged.SetParentId(prop.Value.ValueKind == JsonValueKind.Null ? null : prop.Value.GetString());
+                        break;
                     case "plan_ids":
                         merged.PlanIds = JsonSerializer.Deserialize<List<string>>(raw, JsonOptions)!;
                         break;
@@ -270,7 +273,7 @@ namespace SchematicHQ.Client.Datastream
                 };
             }
 
-            return new RulesengineCompany
+            var copy = new RulesengineCompany
             {
                 Id = c.Id,
                 AccountId = c.AccountId,
@@ -288,6 +291,8 @@ namespace SchematicHQ.Client.Datastream
                 Subscription = subscriptionCopy,
                 Traits = traitsCopy
             };
+            copy.SetParentId(c.GetParentId());
+            return copy;
         }
 
         /// <summary>

@@ -76,6 +76,11 @@ namespace SchematicHQ.Client.Datastream
     private const string CacheKeyPrefixFlags = "flags";
     private const string CacheKeyPrefixUser = "user";
 
+    // The server resolves company keys of exactly {"id": "comp_..."} by company id,
+    // without an entity-key lookup.
+    private const string CompanyIdKey = "id";
+    private const string CompanyIdPrefix = "comp_";
+
     // Authentication error close code
     private const int AuthErrorCloseCode = 4001;
 
@@ -620,15 +625,22 @@ namespace SchematicHQ.Client.Datastream
     /// Helper method to notify pending requests with a success result
     /// </summary>
     private void NotifyPendingRequests<T>(T? entity, IDictionary<string, string> keys, string cacheKeyPrefix,
-      Dictionary<string, List<TaskCompletionSource<T?>>> pendingRequests) where T : class
+      Dictionary<string, List<TaskCompletionSource<T?>>> pendingRequests, string? companyId = null) where T : class
     {
       List<TaskCompletionSource<T?>> channelsToNotify = new List<TaskCompletionSource<T?>>();
 
+      var cacheKeys = keys.Select(key => ResourceKeyToCacheKey<T>(cacheKeyPrefix, key.Key, key.Value)).ToList();
+      // A company's keys never include its id, so a request made by id would
+      // otherwise wait out its timeout.
+      if (!string.IsNullOrEmpty(companyId))
+      {
+        cacheKeys.Add(ResourceKeyToCacheKey<T>(cacheKeyPrefix, CompanyIdKey, companyId!));
+      }
+
       lock (_pendingRequestsLock)
       {
-        foreach (var key in keys)
+        foreach (var cacheKey in cacheKeys)
         {
-          var cacheKey = ResourceKeyToCacheKey<T>(cacheKeyPrefix, key.Key, key.Value);
           if (pendingRequests.TryGetValue(cacheKey, out var channels))
           {
             channelsToNotify.AddRange(channels);
@@ -657,6 +669,7 @@ namespace SchematicHQ.Client.Datastream
         var options = new JsonSerializerOptions
         {
           PropertyNameCaseInsensitive = true,
+          TypeInfoResolver = CompanyParent.Resolver(),
           Converters = {
             new JsonStringEnumConverter(JsonNamingPolicy.SnakeCaseLower, false),
             new EntityTypeConverter()
@@ -711,6 +724,7 @@ namespace SchematicHQ.Client.Datastream
 
         // Get the company-specific lock to coordinate with UpdateCompanyMetrics
         var companyLock = GetCompanyLock(company.Keys);
+        var cached = false;
 
         try
         {
@@ -739,9 +753,10 @@ namespace SchematicHQ.Client.Datastream
 
             // Update cache using two-layer approach (inside the lock to prevent race conditions)
             await CacheCompanyForKeys(company);
+            cached = true;
 
             // Notify pending requests
-            NotifyPendingRequests(company, company.Keys, CacheKeyPrefixCompany, _pendingCompanyRequests);
+            NotifyPendingRequests(company, company.Keys, CacheKeyPrefixCompany, _pendingCompanyRequests, company.Id);
           }
           finally
           {
@@ -753,11 +768,45 @@ namespace SchematicHQ.Client.Datastream
         {
           _logger.LogError(lockEx, "Error during locked company update");
         }
+
+        if (cached)
+        {
+          SubscribeToParent(company);
+        }
       }
       catch (Exception ex)
       {
         _logger.LogError(ex, "Failed to handle company message");
       }
+    }
+
+    // This runs on the message reader, which is what delivers the parent, so the
+    // fetch must not be awaited here. GetCompanyAsync's pending requests keep a
+    // burst of siblings from requesting the same parent twice.
+    private void SubscribeToParent(RulesengineCompany company)
+    {
+      var parentId = company.GetParentId();
+      if (_replicatorMode || parentId == null)
+      {
+        return;
+      }
+
+      _ = Task.Run(async () =>
+      {
+        try
+        {
+          var keys = CompanyIdKeys(parentId);
+          if (await GetCompanyFromCache(keys) != null)
+          {
+            return;
+          }
+          await GetCompanyAsync(keys, _cancellationTokenSource.Token);
+        }
+        catch (Exception ex)
+        {
+          _logger.LogDebug(ex, "Failed to subscribe to parent company '{ParentId}'", parentId);
+        }
+      });
     }
 
     private async Task HandleUserMessage(DataStreamResponse response)
@@ -901,15 +950,29 @@ namespace SchematicHQ.Client.Datastream
     /// </summary>
     internal Task<CheckFlagResult> CheckFlag(RulesengineCompany? company, RulesengineUser? user, RulesengineFlag flag, PreflightRequestBody? preflight, CancellationToken cancellationToken = default)
     {
+      return CheckFlag(company, user, flag, preflight, null, cancellationToken);
+    }
+
+    /// <summary>
+    /// Evaluates a flag with a child company's parent pooled into it by the engine.
+    /// Throws rather than evaluating the child alone when the engine cannot pool.
+    /// </summary>
+    internal Task<CheckFlagResult> CheckFlag(RulesengineCompany? company, RulesengineUser? user, RulesengineFlag flag, PreflightRequestBody? preflight, RulesengineCompany? parent, CancellationToken cancellationToken = default)
+    {
       if (!RulesEngineAvailable)
       {
         return Task.FromException<CheckFlagResult>(new InvalidOperationException(
           $"WASM rules engine unavailable - API fallback required for flag '{flag.Key}'"));
       }
+      if (parent != null && !_rulesEngine!.SupportsParent)
+      {
+        return Task.FromException<CheckFlagResult>(new InvalidOperationException(
+          $"WASM rules engine cannot pool parent company '{parent.Id}' - API fallback required for flag '{flag.Key}'"));
+      }
 
       try
       {
-        var result = _rulesEngine.CheckFlag(company, user, flag, preflight);
+        var result = _rulesEngine!.CheckFlag(company, user, flag, preflight, parent);
         return Task.FromResult(result);
       }
       catch (Exception ex)
@@ -954,22 +1017,24 @@ namespace SchematicHQ.Client.Datastream
         }
       }
 
-      if (shouldSendRequest)
-      {
-        var request = new DataStreamRequest
-        {
-          EntityType = EntityType.Company,
-          Keys = keys
-        };
-
-        await SendWebSocketMessageAsync(request, cancellationToken);
-      }
-
       using var timeoutCts = CancellationTokenSource.CreateLinkedTokenSource(cancellationToken);
       timeoutCts.CancelAfter(ResourceTimeout);
 
       try
       {
+        // Inside the try so a failed send drops its pending entry; left behind,
+        // it would stop every later request for these keys from being sent.
+        if (shouldSendRequest)
+        {
+          var request = new DataStreamRequest
+          {
+            EntityType = EntityType.Company,
+            Keys = keys
+          };
+
+          await SendWebSocketMessageAsync(request, cancellationToken);
+        }
+
         var completedTask = await Task.WhenAny(
             waitTask.Task,
             Task.Delay(Timeout.Infinite, timeoutCts.Token)
@@ -1111,6 +1176,20 @@ namespace SchematicHQ.Client.Datastream
 
     internal bool RulesEngineAvailable => _rulesEngine != null && _rulesEngine.IsInitialized;
 
+    internal bool CanPoolParent => RulesEngineAvailable && _rulesEngine!.SupportsParent;
+
+    /// <summary>
+    /// A copy of the child with its parent's credits pooled in and parent_id cleared.
+    /// </summary>
+    internal RulesengineCompany MergeParent(RulesengineCompany company, RulesengineCompany parent)
+    {
+      if (!RulesEngineAvailable)
+      {
+        throw new InvalidOperationException("WASM rules engine unavailable");
+      }
+      return _rulesEngine!.MergeParent(company, parent);
+    }
+
     internal async Task<bool> WaitForFlagsSnapshotAsync(TimeSpan timeout)
     {
       var snapshot = _flagsSnapshot.Task;
@@ -1146,6 +1225,12 @@ namespace SchematicHQ.Client.Datastream
 
     internal async ValueTask<RulesengineCompany?> GetCompanyFromCache(Dictionary<string, string> keys)
     {
+      var id = CompanyIdFromKeys(keys);
+      if (id != null)
+      {
+        return await _cacheProvider.Get<RulesengineCompany>(CompanyIdCacheKey(id));
+      }
+
       foreach (var key in keys)
       {
         var resourceKey = ResourceKeyToCacheKey<RulesengineCompany>(CacheKeyPrefixCompany, key.Key, key.Value);
@@ -1411,6 +1496,19 @@ namespace SchematicHQ.Client.Datastream
     {
       var schemaVersion = GetCacheVersion();
       return $"{resourceType}:{schemaVersion}:{key.ToLowerInvariant()}:{value.ToLowerInvariant()}";
+    }
+
+    internal static Dictionary<string, string> CompanyIdKeys(string id) =>
+      new Dictionary<string, string> { [CompanyIdKey] = id };
+
+    private static string? CompanyIdFromKeys(IDictionary<string, string> keys)
+    {
+      if (keys.Count == 1 && keys.TryGetValue(CompanyIdKey, out var id) &&
+          id != null && id.StartsWith(CompanyIdPrefix, StringComparison.Ordinal))
+      {
+        return id;
+      }
+      return null;
     }
 
     private string CompanyIdCacheKey(string id)
