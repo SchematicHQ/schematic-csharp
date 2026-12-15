@@ -285,13 +285,13 @@ namespace SchematicHQ.Client.Datastream
                 Entitlements = c.Entitlements?.ToList(),
                 Keys = keysCopy,
                 Metrics = metricsCopy,
+                ParentId = c.GetParentId(),
                 PlanIds = new List<string>(c.PlanIds ?? Enumerable.Empty<string>()),
                 PlanVersionIds = new List<string>(c.PlanVersionIds ?? Enumerable.Empty<string>()),
                 Rules = c.Rules?.ToList() ?? new List<RulesengineRule>(),
                 Subscription = subscriptionCopy,
                 Traits = traitsCopy
             };
-            copy.SetParentId(c.GetParentId());
             return copy;
         }
 

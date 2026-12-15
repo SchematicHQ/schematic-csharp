@@ -669,7 +669,6 @@ namespace SchematicHQ.Client.Datastream
         var options = new JsonSerializerOptions
         {
           PropertyNameCaseInsensitive = true,
-          TypeInfoResolver = CompanyParent.Resolver(),
           Converters = {
             new JsonStringEnumConverter(JsonNamingPolicy.SnakeCaseLower, false),
             new EntityTypeConverter()
