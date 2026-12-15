@@ -37,7 +37,6 @@ namespace SchematicHQ.Client.Test.RulesEngine.Wasm
             JsonSerializer.Deserialize<RulesengineCompany>(json, new JsonSerializerOptions
             {
                 PropertyNameCaseInsensitive = true,
-                TypeInfoResolver = CompanyParent.Resolver(),
             })!;
 
         private static string Entitlement(double remaining, double total, double used) => $$"""

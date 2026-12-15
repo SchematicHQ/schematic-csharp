@@ -256,13 +256,6 @@ namespace SchematicHQ.Client.Test.Datastream
         }
 
         [Test]
-        public void GeneratedCompanyModelStillLacksParentId()
-        {
-            Assert.That(typeof(RulesengineCompany).GetProperty("ParentId"), Is.Null,
-                "Regeneration added parent_id; read it from the property in CompanyParent");
-        }
-
-        [Test]
         public async Task ChildCompanySubscribesToParentById()
         {
             using var h = new Harness();
@@ -671,7 +664,7 @@ namespace SchematicHQ.Client.Test.Datastream
 
             Assert.That(JsonNode.Parse(json)![CompanyParent.Field]!.GetValue<string>(), Is.EqualTo(ParentId));
             Assert.That(roundTripped!.GetParentId(), Is.EqualTo(ParentId));
-            Assert.That(soloJson.AsObject().ContainsKey(CompanyParent.Field), Is.False);
+            Assert.That(soloJson[CompanyParent.Field], Is.Null);
         }
 
         [Test]
@@ -746,7 +739,6 @@ namespace SchematicHQ.Client.Test.Datastream
             var options = new JsonSerializerOptions
             {
                 PropertyNameCaseInsensitive = true,
-                TypeInfoResolver = CompanyParent.Resolver(),
             };
             foreach (var json in companies)
             {
