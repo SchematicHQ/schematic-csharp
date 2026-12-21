@@ -24,6 +24,12 @@ public record ZuoraIntegrationConfig : IJsonOnDeserialized
     public string? BaseUrl { get; set; }
 
     /// <summary>
+    /// Why the last attempt to create the payment and order callouts in Zuora failed; absent once one succeeds
+    /// </summary>
+    [JsonPropertyName("callout_setup_error")]
+    public ZuoraIntegrationConfigCalloutSetupError? CalloutSetupError { get; set; }
+
+    /// <summary>
     /// The callout signing secret's first three characters followed by ten asterisks; absent when no secret is set
     /// </summary>
     [JsonPropertyName("callout_signing_secret_masked")]

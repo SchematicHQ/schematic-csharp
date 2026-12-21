@@ -107,6 +107,12 @@ public partial interface ICreditsClient
         CancellationToken cancellationToken = default
     );
 
+    WithRawResponseTask<DeductCompanyCreditsResponse> DeductCompanyCreditsAsync(
+        DeductCompanyCreditsRequestBody request,
+        RequestOptions? options = null,
+        CancellationToken cancellationToken = default
+    );
+
     WithRawResponseTask<ZeroOutGrantResponse> ZeroOutGrantAsync(
         string grantId,
         ZeroOutGrantRequestBody request,

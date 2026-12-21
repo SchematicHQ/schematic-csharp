@@ -17,8 +17,17 @@ public record ContractPostpaidCreditResponseData : IJsonOnDeserialized
     [JsonPropertyName("counts_toward_limit")]
     public required bool CountsTowardLimit { get; set; }
 
+    /// <summary>
+    /// Whether the credit has been deleted. Its overage is still owed.
+    /// </summary>
+    [JsonPropertyName("credit_deleted")]
+    public required bool CreditDeleted { get; set; }
+
     [JsonPropertyName("credit_id")]
     public required string CreditId { get; set; }
+
+    [JsonPropertyName("credit_name")]
+    public required string CreditName { get; set; }
 
     [JsonPropertyName("currency")]
     public Currency? Currency { get; set; }
@@ -46,6 +55,12 @@ public record ContractPostpaidCreditResponseData : IJsonOnDeserialized
     /// </summary>
     [JsonPropertyName("rate_per_unit")]
     public string? RatePerUnit { get; set; }
+
+    /// <summary>
+    /// Set when the credit's overage bills on a Zuora usage charge.
+    /// </summary>
+    [JsonPropertyName("zuora")]
+    public ContractPostpaidZuoraResponseData? Zuora { get; set; }
 
     [JsonIgnore]
     public ReadOnlyAdditionalProperties AdditionalProperties { get; private set; } = new();

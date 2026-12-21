@@ -72,6 +72,9 @@ public record BillingCreditView : IJsonOnDeserialized
     [JsonPropertyName("singular_name")]
     public string? SingularName { get; set; }
 
+    [JsonPropertyName("unpriced")]
+    public required bool Unpriced { get; set; }
+
     [JsonPropertyName("updated_at")]
     public required DateTime UpdatedAt { get; set; }
 

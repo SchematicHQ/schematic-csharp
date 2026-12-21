@@ -36,7 +36,7 @@ public record ZuoraCreditBundleMapping : IJsonOnDeserialized
     public required string Id { get; set; }
 
     /// <summary>
-    /// ID of the Zuora product rate plan the credit pack is sold as
+    /// ID of the Zuora product rate plan the credit bundle is sold as
     /// </summary>
     [JsonPropertyName("rate_plan_id")]
     public required string RatePlanId { get; set; }

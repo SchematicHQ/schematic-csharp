@@ -3322,6 +3322,57 @@ await client.Billing.MarkBillingInvoicePaidAsync(
 </dl>
 </details>
 
+<details><summary><code>client.Billing.<a href="/src/SchematicHQ.Client/Billing/BillingClient.cs">UpdateInvoicePaymentOptionsAsync</a>(invoiceId, UpdateInvoicePaymentOptionsRequestBody { ... }) -> WithRawResponseTask&lt;UpdateInvoicePaymentOptionsResponse&gt;</code></summary>
+<dl>
+<dd>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```csharp
+await client.Billing.UpdateInvoicePaymentOptionsAsync(
+    "invoice_id",
+    new UpdateInvoicePaymentOptionsRequestBody { Collector = Collector.External }
+);
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**invoiceId:** `string` — invoice_id
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**request:** `UpdateInvoicePaymentOptionsRequestBody` 
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
 <details><summary><code>client.Billing.<a href="/src/SchematicHQ.Client/Billing/BillingClient.cs">DownloadNativeInvoicePdfAsync</a>(invoiceId) -> WithRawResponseTask&lt;Stream&gt;</code></summary>
 <dl>
 <dd>
@@ -3391,6 +3442,57 @@ await client.Billing.VoidNativeInvoiceAsync("invoice_id");
 <dd>
 
 **invoiceId:** `string` — invoice_id
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.Billing.<a href="/src/SchematicHQ.Client/Billing/BillingClient.cs">VoidAndReissueInvoiceAsync</a>(invoiceId, VoidAndReissueInvoiceRequestBody { ... }) -> WithRawResponseTask&lt;VoidAndReissueInvoiceResponse&gt;</code></summary>
+<dl>
+<dd>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```csharp
+await client.Billing.VoidAndReissueInvoiceAsync(
+    "invoice_id",
+    new VoidAndReissueInvoiceRequestBody()
+);
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**invoiceId:** `string` — invoice_id
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**request:** `VoidAndReissueInvoiceRequestBody` 
     
 </dd>
 </dl>
@@ -4220,6 +4322,53 @@ await client.Credits.CountBillingCreditsAsync(
 <dd>
 
 **request:** `CountBillingCreditsRequest` 
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.Credits.<a href="/src/SchematicHQ.Client/Credits/CreditsClient.cs">DeductCompanyCreditsAsync</a>(DeductCompanyCreditsRequestBody { ... }) -> WithRawResponseTask&lt;DeductCompanyCreditsResponse&gt;</code></summary>
+<dl>
+<dd>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```csharp
+await client.Credits.DeductCompanyCreditsAsync(
+    new DeductCompanyCreditsRequestBody
+    {
+        CompanyId = "company_id",
+        CreditId = "credit_id",
+        Quantity = 1.1,
+    }
+);
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**request:** `DeductCompanyCreditsRequestBody` 
     
 </dd>
 </dl>
@@ -14393,6 +14542,57 @@ await client.Integrationsapi.RunIntegrationAsync("integration_id");
 </dl>
 </details>
 
+<details><summary><code>client.Integrationsapi.<a href="/src/SchematicHQ.Client/Integrationsapi/IntegrationsapiClient.cs">RunIntegrationPartialAsync</a>(integrationId, RunIntegrationPartialRequestBody { ... }) -> WithRawResponseTask&lt;RunIntegrationPartialResponse&gt;</code></summary>
+<dl>
+<dd>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```csharp
+await client.Integrationsapi.RunIntegrationPartialAsync(
+    "integration_id",
+    new RunIntegrationPartialRequestBody { ResourceTypes = new List<string>() { "resource_types" } }
+);
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**integrationId:** `string` — integration_id
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**request:** `RunIntegrationPartialRequestBody` 
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
 <details><summary><code>client.Integrationsapi.<a href="/src/SchematicHQ.Client/Integrationsapi/IntegrationsapiClient.cs">ListIntegrationsAsync</a>(ListIntegrationsRequest { ... }) -> WithRawResponseTask&lt;ListIntegrationsResponse&gt;</code></summary>
 <dl>
 <dd>
@@ -14933,6 +15133,86 @@ await client.Integrationsapi.UninstallIntegrationAsync("integration_id");
 ```csharp
 await client.Integrationsapi.GetZuoraCalloutSigningSecretAsync();
 ```
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.Integrationsapi.<a href="/src/SchematicHQ.Client/Integrationsapi/IntegrationsapiClient.cs">DeleteZuoraCalloutAsync</a>(event_) -> WithRawResponseTask&lt;DeleteZuoraCalloutResponse&gt;</code></summary>
+<dl>
+<dd>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```csharp
+await client.Integrationsapi.DeleteZuoraCalloutAsync("event");
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**event_:** `string` — event
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.Integrationsapi.<a href="/src/SchematicHQ.Client/Integrationsapi/IntegrationsapiClient.cs">RetryZuoraCalloutSetupAsync</a>(RetryZuoraCalloutSetupRequestBody { ... }) -> WithRawResponseTask&lt;RetryZuoraCalloutSetupResponse&gt;</code></summary>
+<dl>
+<dd>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```csharp
+await client.Integrationsapi.RetryZuoraCalloutSetupAsync(new RetryZuoraCalloutSetupRequestBody());
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**request:** `RetryZuoraCalloutSetupRequestBody` 
+    
 </dd>
 </dl>
 </dd>
