@@ -1,17 +1,17 @@
 {
   "cliVersion": "5.215.1",
   "generatorName": "fernapi/fern-csharp-sdk",
-  "generatorVersion": "2.96.0",
+  "generatorVersion": "2.96.1",
   "generatorConfig": {
     "namespace": "SchematicHQ.Client",
     "client-class-name": "SchematicApi",
     "exported-client-class-name": "Schematic",
     "generate-mock-server-tests": false
   },
-  "originGitCommit": "f598fba154713c346f72d16e2bbc32e2b4e8b8f1",
+  "originGitCommit": "5d9e22eb8ea4ef9ca60de9000c833771615b8cf7",
   "originGitCommitIsDirty": false,
   "invokedBy": "ci",
-  "requestedVersion": "1.7.8",
+  "requestedVersion": "1.7.9",
   "ciProvider": "github",
-  "sdkVersion": "1.7.8"
+  "sdkVersion": "1.7.9"
 }

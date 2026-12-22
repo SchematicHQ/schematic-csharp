@@ -24,6 +24,12 @@ public record BillingInvoiceDetailResponseData : IJsonOnDeserialized
     public required long AmountRemaining { get; set; }
 
     /// <summary>
+    /// The company's billing profile that holds the invoice's contract. Null on a Stripe invoice.
+    /// </summary>
+    [JsonPropertyName("billing_profile_id")]
+    public string? BillingProfileId { get; set; }
+
+    /// <summary>
     /// The collector's report on payment. Null on a draft and on a Stripe invoice.
     /// </summary>
     [JsonPropertyName("collection_state")]
@@ -113,6 +119,18 @@ public record BillingInvoiceDetailResponseData : IJsonOnDeserialized
 
     [JsonPropertyName("provider_type")]
     public required BillingProviderType ProviderType { get; set; }
+
+    /// <summary>
+    /// The invoice issued in place of this one when it was voided and reissued.
+    /// </summary>
+    [JsonPropertyName("replaced_by")]
+    public BillingInvoiceReferenceResponseData? ReplacedBy { get; set; }
+
+    /// <summary>
+    /// The voided invoice this one was issued in place of.
+    /// </summary>
+    [JsonPropertyName("replaces")]
+    public BillingInvoiceReferenceResponseData? Replaces { get; set; }
 
     [JsonPropertyName("settlements")]
     public IEnumerable<BillingInvoiceSettlementResponseData> Settlements { get; set; } =

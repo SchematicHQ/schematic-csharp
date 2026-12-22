@@ -18,6 +18,12 @@ public record EventBodyTrack : IJsonOnDeserialized
     public Dictionary<string, string>? Company { get; set; }
 
     /// <summary>
+    /// What the work behind this event cost you. Requires a secret API key
+    /// </summary>
+    [JsonPropertyName("cost")]
+    public EventBodyTrackCost? Cost { get; set; }
+
+    /// <summary>
     /// The name of the type of track event
     /// </summary>
     [JsonPropertyName("event")]

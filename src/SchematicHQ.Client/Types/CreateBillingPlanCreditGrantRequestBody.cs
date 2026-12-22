@@ -96,7 +96,7 @@ public record CreateBillingPlanCreditGrantRequestBody : IJsonOnDeserialized
     public string? LicenseId { get; set; }
 
     /// <summary>
-    /// Optional limit on how far the balance may go below zero, in credits. It is a floor on the balance rather than an allowance per invoice window: the balance may run down to minus this figure, and beyond it the flag check denies the same way an exhausted balance does with postpaid off. Nothing resets when an invoice window rolls, so a company that reaches the limit stays denied until a new grant lands or the negative balance is settled. Omit for no limit.
+    /// Optional limit on how far the balance may go below zero, in credits. It is a floor on the balance rather than an allowance per invoice window: the balance may run down to minus this figure, and beyond it, usage is blocked just as it would be at zero without postpaid. Nothing resets when an invoice window rolls, so a company that reaches the limit stays denied until a new grant lands or the negative balance is settled. Omit for no limit.
     /// </summary>
     [JsonPropertyName("overdraft_limit")]
     public double? OverdraftLimit { get; set; }
@@ -120,7 +120,7 @@ public record CreateBillingPlanCreditGrantRequestBody : IJsonOnDeserialized
     public string? PlanVersionId { get; set; }
 
     /// <summary>
-    /// Whether consumption may continue past a zero balance. When false (the default) the flag check denies once the balance is exhausted, which is the existing behavior. When true, consumption continues and accrues at postpaid_rate_per_unit, settled on arrears_cadence. Intended for invoice-billed customers on net terms, who have no card for auto top-up to charge.
+    /// Whether consumption may continue past a zero balance. When false (the default), usage is blocked once the balance runs out. When true, consumption continues and accrues at postpaid_rate_per_unit, settled on arrears_cadence. Intended for invoice-billed customers on net terms, who have no card for auto top-up to charge.
     /// </summary>
     [JsonPropertyName("postpaid_enabled")]
     public bool? PostpaidEnabled { get; set; }

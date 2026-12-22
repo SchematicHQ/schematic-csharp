@@ -8,6 +8,13 @@ public partial interface IIntegrationsapiClient
         CancellationToken cancellationToken = default
     );
 
+    WithRawResponseTask<RunIntegrationPartialResponse> RunIntegrationPartialAsync(
+        string integrationId,
+        RunIntegrationPartialRequestBody request,
+        RequestOptions? options = null,
+        CancellationToken cancellationToken = default
+    );
+
     WithRawResponseTask<ListIntegrationsResponse> ListIntegrationsAsync(
         ListIntegrationsRequest request,
         RequestOptions? options = null,
@@ -89,6 +96,18 @@ public partial interface IIntegrationsapiClient
     );
 
     WithRawResponseTask<GetZuoraCalloutSigningSecretResponse> GetZuoraCalloutSigningSecretAsync(
+        RequestOptions? options = null,
+        CancellationToken cancellationToken = default
+    );
+
+    WithRawResponseTask<DeleteZuoraCalloutResponse> DeleteZuoraCalloutAsync(
+        string event_,
+        RequestOptions? options = null,
+        CancellationToken cancellationToken = default
+    );
+
+    WithRawResponseTask<RetryZuoraCalloutSetupResponse> RetryZuoraCalloutSetupAsync(
+        RetryZuoraCalloutSetupRequestBody request,
         RequestOptions? options = null,
         CancellationToken cancellationToken = default
     );

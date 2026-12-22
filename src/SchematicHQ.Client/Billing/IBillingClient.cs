@@ -357,6 +357,13 @@ public partial interface IBillingClient
         CancellationToken cancellationToken = default
     );
 
+    WithRawResponseTask<UpdateInvoicePaymentOptionsResponse> UpdateInvoicePaymentOptionsAsync(
+        string invoiceId,
+        UpdateInvoicePaymentOptionsRequestBody request,
+        RequestOptions? options = null,
+        CancellationToken cancellationToken = default
+    );
+
     WithRawResponseTask<global::System.IO.Stream> DownloadNativeInvoicePdfAsync(
         string invoiceId,
         RequestOptions? options = null,
@@ -365,6 +372,13 @@ public partial interface IBillingClient
 
     WithRawResponseTask<VoidNativeInvoiceResponse> VoidNativeInvoiceAsync(
         string invoiceId,
+        RequestOptions? options = null,
+        CancellationToken cancellationToken = default
+    );
+
+    WithRawResponseTask<VoidAndReissueInvoiceResponse> VoidAndReissueInvoiceAsync(
+        string invoiceId,
+        VoidAndReissueInvoiceRequestBody request,
         RequestOptions? options = null,
         CancellationToken cancellationToken = default
     );

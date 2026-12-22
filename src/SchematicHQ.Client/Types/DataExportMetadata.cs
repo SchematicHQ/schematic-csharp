@@ -37,6 +37,15 @@ public record DataExportMetadata
     }
 
     /// <summary>
+    /// Create an instance of DataExportMetadata with <see cref="DataExportMetadata.Configuration"/>.
+    /// </summary>
+    public DataExportMetadata(DataExportMetadata.Configuration value)
+    {
+        ExportType = "configuration";
+        Value = value.Value;
+    }
+
+    /// <summary>
     /// Create an instance of DataExportMetadata with <see cref="DataExportMetadata.CreditBalance"/>.
     /// </summary>
     public DataExportMetadata(DataExportMetadata.CreditBalance value)
@@ -94,6 +103,11 @@ public record DataExportMetadata
     public bool IsCompanyFeatureUsage => ExportType == "company-feature-usage";
 
     /// <summary>
+    /// Returns true if <see cref="ExportType"/> is "configuration"
+    /// </summary>
+    public bool IsConfiguration => ExportType == "configuration";
+
+    /// <summary>
     /// Returns true if <see cref="ExportType"/> is "credit-balance"
     /// </summary>
     public bool IsCreditBalance => ExportType == "credit-balance";
@@ -133,6 +147,17 @@ public record DataExportMetadata
             ? (SchematicHQ.Client.CompanyFeatureUsageExportMetadata)Value!
             : throw new global::System.Exception(
                 "DataExportMetadata.ExportType is not 'company-feature-usage'"
+            );
+
+    /// <summary>
+    /// Returns the value as a <see cref="SchematicHQ.Client.ConfigurationExportMetadata"/> if <see cref="ExportType"/> is 'configuration', otherwise throws an exception.
+    /// </summary>
+    /// <exception cref="Exception">Thrown when <see cref="ExportType"/> is not 'configuration'.</exception>
+    public SchematicHQ.Client.ConfigurationExportMetadata AsConfiguration() =>
+        IsConfiguration
+            ? (SchematicHQ.Client.ConfigurationExportMetadata)Value!
+            : throw new global::System.Exception(
+                "DataExportMetadata.ExportType is not 'configuration'"
             );
 
     /// <summary>
@@ -178,6 +203,7 @@ public record DataExportMetadata
     public T Match<T>(
         Func<SchematicHQ.Client.AuditLogExportMetadata, T> onAuditLog,
         Func<SchematicHQ.Client.CompanyFeatureUsageExportMetadata, T> onCompanyFeatureUsage,
+        Func<SchematicHQ.Client.ConfigurationExportMetadata, T> onConfiguration,
         Func<SchematicHQ.Client.CreditBalanceExportMetadata, T> onCreditBalance,
         Func<SchematicHQ.Client.CreditLedgerExportMetadata, T> onCreditLedger,
         Func<SchematicHQ.Client.EventExportMetadata, T> onEvent,
@@ -189,6 +215,7 @@ public record DataExportMetadata
         {
             "audit-log" => onAuditLog(AsAuditLog()),
             "company-feature-usage" => onCompanyFeatureUsage(AsCompanyFeatureUsage()),
+            "configuration" => onConfiguration(AsConfiguration()),
             "credit-balance" => onCreditBalance(AsCreditBalance()),
             "credit-ledger" => onCreditLedger(AsCreditLedger()),
             "event" => onEvent(AsEvent()),
@@ -200,6 +227,7 @@ public record DataExportMetadata
     public void Visit(
         Action<SchematicHQ.Client.AuditLogExportMetadata> onAuditLog,
         Action<SchematicHQ.Client.CompanyFeatureUsageExportMetadata> onCompanyFeatureUsage,
+        Action<SchematicHQ.Client.ConfigurationExportMetadata> onConfiguration,
         Action<SchematicHQ.Client.CreditBalanceExportMetadata> onCreditBalance,
         Action<SchematicHQ.Client.CreditLedgerExportMetadata> onCreditLedger,
         Action<SchematicHQ.Client.EventExportMetadata> onEvent,
@@ -214,6 +242,9 @@ public record DataExportMetadata
                 break;
             case "company-feature-usage":
                 onCompanyFeatureUsage(AsCompanyFeatureUsage());
+                break;
+            case "configuration":
+                onConfiguration(AsConfiguration());
                 break;
             case "credit-balance":
                 onCreditBalance(AsCreditBalance());
@@ -257,6 +288,20 @@ public record DataExportMetadata
         if (ExportType == "company-feature-usage")
         {
             value = (SchematicHQ.Client.CompanyFeatureUsageExportMetadata)Value!;
+            return true;
+        }
+        value = null;
+        return false;
+    }
+
+    /// <summary>
+    /// Attempts to cast the value to a <see cref="SchematicHQ.Client.ConfigurationExportMetadata"/> and returns true if successful.
+    /// </summary>
+    public bool TryAsConfiguration(out SchematicHQ.Client.ConfigurationExportMetadata? value)
+    {
+        if (ExportType == "configuration")
+        {
+            value = (SchematicHQ.Client.ConfigurationExportMetadata)Value!;
             return true;
         }
         value = null;
@@ -328,6 +373,9 @@ public record DataExportMetadata
         DataExportMetadata.CompanyFeatureUsage value
     ) => new(value);
 
+    public static implicit operator DataExportMetadata(DataExportMetadata.Configuration value) =>
+        new(value);
+
     public static implicit operator DataExportMetadata(DataExportMetadata.CreditBalance value) =>
         new(value);
 
@@ -394,6 +442,13 @@ public record DataExportMetadata
                         ?? throw new JsonException(
                             "Failed to deserialize SchematicHQ.Client.CompanyFeatureUsageExportMetadata"
                         ),
+                "configuration" =>
+                    jsonWithoutDiscriminator.Deserialize<SchematicHQ.Client.ConfigurationExportMetadata?>(
+                        options
+                    )
+                        ?? throw new JsonException(
+                            "Failed to deserialize SchematicHQ.Client.ConfigurationExportMetadata"
+                        ),
                 "credit-balance" =>
                     jsonWithoutDiscriminator.Deserialize<SchematicHQ.Client.CreditBalanceExportMetadata?>(
                         options
@@ -438,6 +493,7 @@ public record DataExportMetadata
                 {
                     "audit-log" => JsonSerializer.SerializeToNode(value.Value, options),
                     "company-feature-usage" => JsonSerializer.SerializeToNode(value.Value, options),
+                    "configuration" => JsonSerializer.SerializeToNode(value.Value, options),
                     "credit-balance" => JsonSerializer.SerializeToNode(value.Value, options),
                     "credit-ledger" => JsonSerializer.SerializeToNode(value.Value, options),
                     "event" => JsonSerializer.SerializeToNode(value.Value, options),
@@ -507,6 +563,26 @@ public record DataExportMetadata
 
         public static implicit operator DataExportMetadata.CompanyFeatureUsage(
             SchematicHQ.Client.CompanyFeatureUsageExportMetadata value
+        ) => new(value);
+    }
+
+    /// <summary>
+    /// Discriminated union type for configuration
+    /// </summary>
+    [Serializable]
+    public struct Configuration
+    {
+        public Configuration(SchematicHQ.Client.ConfigurationExportMetadata value)
+        {
+            Value = value;
+        }
+
+        internal SchematicHQ.Client.ConfigurationExportMetadata Value { get; set; }
+
+        public override string ToString() => Value.ToString() ?? "null";
+
+        public static implicit operator DataExportMetadata.Configuration(
+            SchematicHQ.Client.ConfigurationExportMetadata value
         ) => new(value);
     }
 

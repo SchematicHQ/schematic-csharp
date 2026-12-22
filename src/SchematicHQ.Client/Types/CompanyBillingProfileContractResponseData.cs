@@ -90,7 +90,7 @@ public record CompanyBillingProfileContractResponseData : IJsonOnDeserialized
     public string? PaymentMethodId { get; set; }
 
     /// <summary>
-    /// What the company owes on postpaid usage, which the contract's overdraft_limit caps. Set only when reading the company's default contract that Schematic bills, and the company has postpaid credits.
+    /// What the company owes on postpaid usage, which the contract's overdraft_limit caps. Set only when reading the company's default contract that Schematic or Zuora bills, and the company has postpaid credits or Zuora-billed overage.
     /// </summary>
     [JsonPropertyName("postpaid")]
     public ContractPostpaidResponseData? Postpaid { get; set; }

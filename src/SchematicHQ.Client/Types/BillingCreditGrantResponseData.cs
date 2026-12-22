@@ -72,7 +72,7 @@ public record BillingCreditGrantResponseData : IJsonOnDeserialized
     public string? PlanName { get; set; }
 
     /// <summary>
-    /// What the postpaid charges costs, in the currency's minor unit.
+    /// What the postpaid charge costs, in the currency's minor unit.
     /// </summary>
     [JsonPropertyName("postpaid_charge_amount")]
     public long? PostpaidChargeAmount { get; set; }

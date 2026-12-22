@@ -14,6 +14,9 @@ public record ZuoraCalloutHealth : IJsonOnDeserialized
     [JsonPropertyName("last_received_at")]
     public DateTime? LastReceivedAt { get; set; }
 
+    [JsonPropertyName("setup_error")]
+    public ZuoraCalloutSetupError? SetupError { get; set; }
+
     [JsonPropertyName("stale")]
     public required bool Stale { get; set; }
 

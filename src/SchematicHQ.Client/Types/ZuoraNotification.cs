@@ -12,13 +12,22 @@ public record ZuoraNotification : IJsonOnDeserialized
         new Dictionary<string, JsonElement>();
 
     [JsonPropertyName("created_at")]
-    public required DateTime CreatedAt { get; set; }
+    public DateTime? CreatedAt { get; set; }
+
+    [JsonPropertyName("event")]
+    public required string Event { get; set; }
 
     [JsonPropertyName("name")]
     public required string Name { get; set; }
 
+    [JsonPropertyName("recorded")]
+    public required bool Recorded { get; set; }
+
+    [JsonPropertyName("retired")]
+    public required bool Retired { get; set; }
+
     [JsonPropertyName("zuora_id")]
-    public required string ZuoraId { get; set; }
+    public string? ZuoraId { get; set; }
 
     [JsonIgnore]
     public ReadOnlyAdditionalProperties AdditionalProperties { get; private set; } = new();

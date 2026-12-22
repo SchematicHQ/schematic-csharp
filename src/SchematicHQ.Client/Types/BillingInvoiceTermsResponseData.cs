@@ -35,6 +35,12 @@ public record BillingInvoiceTermsResponseData : IJsonOnDeserialized
     [JsonPropertyName("purchase_order")]
     public string? PurchaseOrder { get; set; }
 
+    /// <summary>
+    /// Who invoices come from. On an invoice, these are the business details copied when it was finalized. Null when the billing settings hold none.
+    /// </summary>
+    [JsonPropertyName("seller")]
+    public BusinessDetailsResponseData? Seller { get; set; }
+
     [JsonIgnore]
     public ReadOnlyAdditionalProperties AdditionalProperties { get; private set; } = new();
 

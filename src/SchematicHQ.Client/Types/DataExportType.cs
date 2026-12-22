@@ -12,6 +12,8 @@ public readonly record struct DataExportType : IStringEnum
 
     public static readonly DataExportType CompanyFeatureUsage = new(Values.CompanyFeatureUsage);
 
+    public static readonly DataExportType Configuration = new(Values.Configuration);
+
     public static readonly DataExportType CreditBalance = new(Values.CreditBalance);
 
     public static readonly DataExportType CreditLedger = new(Values.CreditLedger);
@@ -119,6 +121,8 @@ public readonly record struct DataExportType : IStringEnum
         public const string AuditLog = "audit-log";
 
         public const string CompanyFeatureUsage = "company-feature-usage";
+
+        public const string Configuration = "configuration";
 
         public const string CreditBalance = "credit-balance";
 
