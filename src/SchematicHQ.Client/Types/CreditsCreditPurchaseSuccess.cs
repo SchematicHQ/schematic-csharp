@@ -12,10 +12,10 @@ public record CreditsCreditPurchaseSuccess : IJsonOnDeserialized
         new Dictionary<string, JsonElement>();
 
     [JsonPropertyName("bundle_id")]
-    public required string BundleId { get; set; }
+    public string? BundleId { get; set; }
 
     [JsonPropertyName("bundle_name")]
-    public required string BundleName { get; set; }
+    public string? BundleName { get; set; }
 
     [JsonPropertyName("company")]
     public CreditsWebhookCompanySummary? Company { get; set; }

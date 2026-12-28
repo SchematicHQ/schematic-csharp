@@ -22,7 +22,13 @@ public record UpdateBillingSettingsRequestBody
     public BillingProviderType? DefaultProviderType { get; set; }
 
     /// <summary>
-    /// Where a payer's reply to an invoice email goes. Schematic sends no invoice email until it is set. Send null to clear it.
+    /// Who Schematic emails each invoice it finalizes to. customer sends it to the billing email on the invoice and needs invoice_reply_to_email. none sends no invoice email. Left out, it stays as it is.
+    /// </summary>
+    [JsonPropertyName("invoice_email_mode")]
+    public InvoiceEmailMode? InvoiceEmailMode { get; set; }
+
+    /// <summary>
+    /// Where a payer's reply to an invoice email goes. Send null to clear it, which needs invoice_email_mode to be none.
     /// </summary>
     [JsonPropertyName("invoice_reply_to_email")]
     public string? InvoiceReplyToEmail { get; set; }

@@ -51,6 +51,12 @@ public record PublishPlanVersionRequestBody : IJsonOnDeserialized
     public BillingCollectionMethod? CollectionMethod { get; set; }
 
     /// <summary>
+    /// Who collects payment on the company's invoices: external or stripe_payments. Only when Schematic bills the company. Applies to the company's billing profile. Omitted keeps the billing profile's collector, which a new profile takes from the account's billing settings.
+    /// </summary>
+    [JsonPropertyName("collector")]
+    public Collector? Collector { get; set; }
+
+    /// <summary>
     /// A Stripe coupon to apply. On a custom-plan republish it discounts the amendment invoice and is only used when that invoice is raised today; it must exist in Stripe. It is attached to the subscription, so a repeating or forever coupon also discounts the renewals that follow.
     /// </summary>
     [JsonPropertyName("coupon_external_id")]
@@ -89,6 +95,12 @@ public record PublishPlanVersionRequestBody : IJsonOnDeserialized
     [JsonPropertyName("gating_days")]
     public long? GatingDays { get; set; }
 
+    /// <summary>
+    /// The name invoices are addressed to in place of the company's name. Stored on the company's billing profile and printed on invoices Schematic issues. Only honored on a first publish that starts a subscription. Omitted or blank keeps the billing profile's legal name.
+    /// </summary>
+    [JsonPropertyName("legal_name")]
+    public string? LegalName { get; set; }
+
     [JsonPropertyName("migration_strategy")]
     public required PlanVersionMigrationStrategy MigrationStrategy { get; set; }
 
@@ -114,6 +126,12 @@ public record PublishPlanVersionRequestBody : IJsonOnDeserialized
     public MigrationProrationBehavior? ProrationBehavior { get; set; }
 
     /// <summary>
+    /// A purchase order number printed on every invoice. Stored on the company's billing profile; when Stripe bills the company it is also added to the Stripe customer's invoice custom fields, at most 140 characters. Only honored on a first publish that starts a subscription. Omitted or blank keeps the billing profile's purchase order.
+    /// </summary>
+    [JsonPropertyName("purchase_order")]
+    public string? PurchaseOrder { get; set; }
+
+    /// <summary>
     /// Refuse the publish if any company would be migrated onto the new version
     /// </summary>
     [JsonPropertyName("require_no_migration")]
@@ -133,6 +151,12 @@ public record PublishPlanVersionRequestBody : IJsonOnDeserialized
 
     [JsonPropertyName("tax_id")]
     public TaxIdInput? TaxId { get; set; }
+
+    /// <summary>
+    /// Every tax ID printed on the company's invoices, replacing the ones it holds. Only honored on a first publish that starts a subscription. Not accepted with tax_id.
+    /// </summary>
+    [JsonPropertyName("tax_ids")]
+    public IEnumerable<TaxIdInput>? TaxIds { get; set; }
 
     /// <summary>
     /// Which term a custom-plan republish covers. current_term, the default, changes the term the company is in. next_term starts a new term without prorating anything: with migration_strategy end_of_billing_period when the current term ends, or with scheduled on the last renewal on or before scheduled_at. A next term takes its own end_date (required when the version doesn't renew), collection_method, days_until_due, send_invoice and coupon_external_id, which apply to every invoice of the new term. Only for a custom plan billed through Stripe.
