@@ -60,13 +60,13 @@ public record ZuoraIntegrationConfig : IJsonOnDeserialized
     public required bool HasCalloutSigningSecret { get; set; }
 
     /// <summary>
-    /// Whether each Zuora child account imports as a child company of its top-level account
+    /// Whether imports create child companies: one for each Zuora child account at any level, under its top-level account, and one for each subscription_company_key_field value
     /// </summary>
     [JsonPropertyName("import_account_hierarchy")]
     public bool? ImportAccountHierarchy { get; set; }
 
     /// <summary>
-    /// The Zuora subscription field whose value keys the child company a subscription imports as; absent when subscriptions import onto their account's company
+    /// The Zuora subscription field whose value keys the child company a subscription imports onto. Applies only when import_account_hierarchy is true; otherwise subscriptions import onto their account's company.
     /// </summary>
     [JsonPropertyName("subscription_company_key_field")]
     public string? SubscriptionCompanyKeyField { get; set; }

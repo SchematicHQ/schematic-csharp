@@ -24,7 +24,13 @@ public record BillingSettingsResponseData : IJsonOnDeserialized
     public BillingProviderType? DefaultProviderType { get; set; }
 
     /// <summary>
-    /// Where a payer's reply to an invoice email goes. Null until set, and Schematic sends no invoice email while it is null.
+    /// Who Schematic emails each invoice it finalizes to: the billing email on the invoice, or no one.
+    /// </summary>
+    [JsonPropertyName("invoice_email_mode")]
+    public required InvoiceEmailMode InvoiceEmailMode { get; set; }
+
+    /// <summary>
+    /// Where a payer's reply to an invoice email goes. Null until set.
     /// </summary>
     [JsonPropertyName("invoice_reply_to_email")]
     public string? InvoiceReplyToEmail { get; set; }
